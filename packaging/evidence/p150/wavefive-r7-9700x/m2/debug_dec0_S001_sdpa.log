@@ -1,0 +1,17 @@
+mods[0][0] vs table 0.9999999999999996
+h0     shape ref (1, 2560, 1024) dev (1, 1, 2560, 1024) pcc 1.000000 nrmse 0.00094
+xn     shape ref (1, 2560, 1024) dev (1, 1, 2560, 1024) pcc 0.999999 nrmse 0.00173
+yn     shape ref (1, 2560, 1024) dev (1, 1, 2560, 1024) pcc 0.999996 nrmse 0.00296
+q      shape ref (1, 8, 2560, 64) dev (1, 8, 2560, 64) pcc 0.999996 nrmse 0.00294
+k      shape ref (1, 8, 2560, 64) dev (1, 8, 2560, 64) pcc 0.999992 nrmse 0.00402
+v      shape ref (1, 8, 2560, 64) dev (1, 8, 2560, 64) pcc 0.999995 nrmse 0.00304
+sdpa   shape ref (1, 2560, 512) dev (1, 2560, 512) pcc 0.999990 nrmse 0.00461
+a      shape ref (1, 2560, 1024) dev (1, 2560, 1024) pcc 0.999996 nrmse 0.00293
+x1     shape ref (1, 2560, 1024) dev (1, 1, 2560, 1024) pcc 0.999998 nrmse 0.00210
+xn2    shape ref (1, 2560, 1024) dev (1, 1, 2560, 1024) pcc 0.999998 nrmse 0.00193
+a2     shape ref (1, 2560, 1024) dev (1, 2560, 1024) pcc 0.760161 nrmse 0.66867
+x2     shape ref (1, 2560, 1024) dev (1, 1, 2560, 1024) pcc 0.666837 nrmse 1.36304
+fn     shape ref (1, 2560, 1024) dev (1, 1, 2560, 1024) pcc 0.837497 nrmse 0.55911
+f      shape ref (1, 2560, 1024) dev (1, 1, 2560, 1024) pcc 0.831489 nrmse 0.59063
+x3     shape ref (1, 2560, 1024) dev (1, 1, 2560, 1024) pcc 0.966318 nrmse 0.26027
+layer0 shape ref (1, 2560, 1024) dev (1, 1, 2560, 1024) pcc 0.966318 nrmse 0.26027

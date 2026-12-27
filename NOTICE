@@ -1,0 +1,124 @@
+zuna-p150
+Copyright 2026 1c99
+
+The port code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+It is unofficial and is not affiliated with or endorsed by Tenstorrent, Zyphra, PhysioNet or the dataset authors.
+
+Research use only. Not a medical device. Not for diagnosis or treatment.
+
+Model weights (not included in this repository)
+  Zyphra/ZUNA1.1, commit 10b9d6c8285ab808685f079f586bdafe3ad2c9a3
+  https://huggingface.co/Zyphra/ZUNA1.1
+  Apache-2.0 (Hugging Face licence tag). Downloaded from that repository by the user and not redistributed here.
+  Licence check, 2026-12-24 (record: packaging/evidence/p150/wavefive-r7-9700x/m0/licence_check_2026-12-24.json):
+  the model card README.md at that commit (git blob f7c7fcaa2ad0b0ffb8b60a012a0c59c6a61b5b41) declares
+  license: apache-2.0, and the Hugging Face API gave sha 10b9d6c8285ab808685f079f586bdafe3ad2c9a3, cardData.license
+  apache-2.0 and gated false. The card's disclaimer limits Zyphra's software and services to research use.
+
+Third-party code used or followed
+  Zyphra/zuna (https://github.com/Zyphra/zuna, commit c7b0195252e197bf0d1f9a0cebbb602ed0b69284), Apache-2.0 per its
+  pyproject.toml and README badge at that commit (its LICENSE file holds only the licence header). code/tt_zuna/reference.py
+  re-implements the inference path of src/zuna/inference/AY2l/lingua (EncoderTransformer, DecoderTransformer,
+  EncoderDecoder.sample, the lingua Attention, FeedForward, RMSNorm and RotaryEmbedding) with the same parameter
+  names, so the upstream checkpoint loads unchanged; code/tt_zuna/data.py follows its preprocessing.
+  dev/upstream_std_xyz.py copies the rough electrode table (_STD_XYZ) of its eeg_data.py, for one diagnostic.
+  The lingua files in that repository carry "Copyright (c) Meta Platforms, Inc. and affiliates." They come from
+  Meta Lingua (https://github.com/facebookresearch/lingua), BSD 3-Clause, "Copyright 2024 Meta".
+  code/tt_zuna/reference.py follows them, and the body of its precompute_freqs_cis repeats Meta's lines.
+  Lingua's licence is quoted below.
+  MNE-Python (https://github.com/mne-tools/mne-python), BSD 3-Clause, "Copyright 2011-2025 MNE-Python authors".
+  code/tt_zuna/spline.py is adapted from its mne/channels/interpolation.py (_calc_g and _make_interpolation_matrix),
+  with 7 Legendre terms where MNE's default is 50. The FIR high-pass in code/tt_zuna/data.py follows MNE's default
+  design and is this port's own code. No MNE file is included. MNE's licence is quoted below.
+  tt-metal / TTNN (18b718f8cc9c9f15ecec754e28489d1dc915dd81), Tenstorrent, Apache-2.0, unmodified.
+  tt-med-common (code/tt_zuna/_vendor/tt_med_common), the shared code of the tt-med ports, Apache-2.0.
+
+Data
+  The port is checked on PhysioNet's EEG Motor Movement/Imagery Dataset 1.0.0 (eegmmidb), Open Data Commons
+  Attribution License v1.0 (https://physionet.org/content/eegmmidb/view-license/1.0.0/),
+  https://physionet.org/content/eegmmidb/1.0.0/. PhysioNet asks to cite:
+    Schalk, G. (2009). EEG Motor Movement/Imagery Dataset (version 1.0.0). PhysioNet. RRID:SCR_007345.
+    https://doi.org/10.13026/C28G6P
+    Schalk, G., McFarland, D.J., Hinterberger, T., Birbaumer, N., Wolpaw, J.R. BCI2000: A General-Purpose
+    Brain-Computer Interface (BCI) System. IEEE Transactions on Biomedical Engineering 51(6):1034-1043, 2004.
+    Pollard, T., Moody, B. E., Lehman, L., Gow, B., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T.
+    (2026). PhysioNet as a global platform for biomedical research. Nature Health.
+    https://doi.org/10.1038/s44360-026-00096-z
+  The repository holds no EEG samples and no patient data. What it holds from the dataset is facts and numbers about
+  the recordings: the header facts of run R04 of every subject (packaging/evidence/p150/wavefive-r7-9700x/m0/
+  survey_R04.jsonl), the size and sha256 of the 12 files the scripts read (code/tt_zuna/repro.py), and, in the
+  records under packaging/evidence, window names, dropped-channel numbers, error and correlation metrics, standard
+  deviations and the sha256 values of model outputs.
+
+Adapted code and upstream NOTICE files (Apache-2.0 section 4(d))
+
+Files here that are adapted from another project, each with the original's own copyright line:
+
+  code/tt_zuna/_vendor/tt_med_common/vit.py: from tt-metal models/experimental/depth_anything_v2/tt/model_def.py: "SPDX-FileCopyrightText: © 2025 Tenstorrent AI ULC"
+  code/tt_zuna/reference.py: from Zyphra/zuna (c7b01952), under src/zuna/inference/AY2l/lingua/, lingua/transformer.py and apps/AY2latent_bci/transformer.py: "Copyright (c) Meta Platforms, Inc. and affiliates."; and apps/AY2latent_bci/xattn.py: the original carries no copyright line
+  code/tt_zuna/spline.py: from MNE-Python (v1.13.2), mne/channels/interpolation.py: "Copyright the MNE-Python contributors."
+  dev/upstream_std_xyz.py: from Zyphra/zuna (c7b01952) apps/AY2latent_bci/eeg_data.py: the original carries no copyright line
+
+----- begin Meta Lingua LICENSE (BSD 3-Clause) -----
+BSD 3-Clause License
+
+Copyright 2024 Meta
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice,this list
+of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this
+list of conditions and the following disclaimer in the documentation
+and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may
+be used to endorse or promote products derived from this software without specific
+prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS “AS IS” AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT
+SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR
+BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
+ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
+DAMAGE.
+----- end Meta Lingua LICENSE -----
+
+----- begin tt-metal NOTICE (18b718f8) -----
+tt-metal
+Copyright 2026 Tenstorrent USA, Inc.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+----- end tt-metal NOTICE -----
+
+The rest of tt-metal's NOTICE covers LLVM-derived files and third-party build dependencies that this repository does not include.
+
+The BSD 3-Clause licence of MNE-Python, as in its LICENSE.txt (v1.13.2):
+
+Copyright 2011-2025 MNE-Python authors
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

@@ -1,0 +1,44 @@
+bf16 CPU: {"latent": {"pcc": 0.9999743387378446, "nrmse": 0.007164731726550146}, "v_t1": {"pcc": 0.9999117580884977, "nrmse": 0.013313826788588572}}
+enc.layer00              pcc 0.999998  nrmse 0.00196
+enc.layer01              pcc 0.999997  nrmse 0.00240
+enc.layer02              pcc 0.999998  nrmse 0.00228
+enc.layer03              pcc 0.999992  nrmse 0.00423
+enc.layer04              pcc 0.999990  nrmse 0.00474
+enc.layer05              pcc 0.999988  nrmse 0.00499
+enc.layer06              pcc 0.999988  nrmse 0.00499
+enc.layer07              pcc 0.999988  nrmse 0.00515
+enc.layer08              pcc 0.999984  nrmse 0.00579
+enc.layer09              pcc 0.999997  nrmse 0.00239
+enc.layer10              pcc 0.999997  nrmse 0.00240
+enc.layer11              pcc 0.999967  nrmse 0.00808
+enc.layer12              pcc 0.999992  nrmse 0.00401
+enc.layer13              pcc 0.999992  nrmse 0.00400
+enc.layer14              pcc 0.999990  nrmse 0.00457
+enc.layer15              pcc 0.999976  nrmse 0.00695
+latent                   pcc 0.999980  nrmse 0.00639
+dec.layer00              pcc 0.966314  nrmse 0.26028
+dec.layer01              pcc 0.986636  nrmse 0.16328
+dec.layer02              pcc 0.991275  nrmse 0.13192
+dec.layer03              pcc 0.993695  nrmse 0.11320
+dec.layer04              pcc 0.995831  nrmse 0.09176
+dec.layer05              pcc 0.996823  nrmse 0.07970
+dec.layer06              pcc 0.996239  nrmse 0.08691
+dec.layer07              pcc 0.995998  nrmse 0.08952
+dec.layer08              pcc 0.995517  nrmse 0.09468
+dec.layer09              pcc 0.995039  nrmse 0.09960
+dec.layer10              pcc 0.994527  nrmse 0.10464
+dec.layer11              pcc 0.994111  nrmse 0.10847
+dec.layer12              pcc 0.994630  nrmse 0.10370
+dec.layer13              pcc 0.994498  nrmse 0.10545
+dec.layer14              pcc 0.993593  nrmse 0.11527
+dec.layer15              pcc 0.994744  nrmse 0.10735
+v_t1                     pcc 0.993387  nrmse 0.11528
+sample.z1                pcc 0.999995  nrmse 0.00321
+sample.z25               pcc 0.985515  nrmse 0.17462
+sample.sample50          pcc 0.963127  nrmse 0.27578
+trace_step.sample50      pcc 0.963127  nrmse 0.27578
+trace step: bit-identical to eager: True; ms [5044.293938000919, 5035.789523011772, 5035.7342690113]
+trace_loop.sample50      pcc 0.963127  nrmse 0.27578
+trace loop: bit-identical to eager: True; ms [5017.558204999659, 5017.91146499454, 5025.5048040125985]
+{"load_weights": 7407.897472381592, "encoder_first": 1176.7184734344482, "encoder_eager_0": 374.3715286254883, "encoder_eager_1": 370.1164722442627, "step_eager_0": 107.26070404052734, "step_eager_1": 156.59213066101074, "step_eager_2": 114.08567428588867, "sample_50_eager_with_readback": 5369.608163833618, "trace_step_build": 194.24152374267578, "sample50_trace_step": [5044.293938000919, 5035.789523011772, 5035.7342690113], "trace_loop_build": 5567.312955856323, "sample50_trace_loop": [5017.558204999659, 5017.91146499454, 5025.5048040125985]}
+RC=0

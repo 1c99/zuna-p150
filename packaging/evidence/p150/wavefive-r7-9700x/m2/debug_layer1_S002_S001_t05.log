@@ -1,0 +1,46 @@
+x.: logits max 6384.0, row max-min (median) 34.8, top prob median 0.0365
+s.: logits max 25213.3, row max-min (median) 78.1, top prob median 0.3113
+ref out vs hook 0.0
+xn         pcc 1.000000 nrmse 0.00054 maxabs err 0.144
+yn         pcc 0.999999 nrmse 0.00153 maxabs err 1.195
+x.q        pcc 0.999998 nrmse 0.00210 maxabs err 0.7144
+x.k        pcc 0.999999 nrmse 0.00171 maxabs err 0.9466
+x.v        pcc 0.999997 nrmse 0.00245 maxabs err 0.4208
+x.scores   pcc 0.999996 nrmse 0.00311 maxabs err 37.04
+x.probs    pcc 0.865463 nrmse 0.52257 maxabs err 0.9136
+x.o        pcc 0.988838 nrmse 0.14912 maxabs err 21.25
+x.a        pcc 0.998795 nrmse 0.04909 maxabs err 7.335
+x1         pcc 0.998917 nrmse 0.04682 maxabs err 0.4277
+xn2        pcc 0.998004 nrmse 0.06426 maxabs err 6.558
+s.q        pcc 0.999980 nrmse 0.00631 maxabs err 6.859
+s.k        pcc 0.999979 nrmse 0.00684 maxabs err 8.885
+s.v        pcc 0.999680 nrmse 0.02566 maxabs err 0.7493
+s.scores   pcc 0.999969 nrmse 0.00988 maxabs err 547.7
+s.probs    pcc 0.730934 nrmse 0.68398 maxabs err 1
+s.o        pcc 0.997253 nrmse 0.07416 maxabs err 4.773
+s.a        pcc 0.999804 nrmse 0.01982 maxabs err 1.526
+x2         pcc 0.999102 nrmse 0.04263 maxabs err 0.434
+out        pcc 0.996524 nrmse 0.08348 maxabs err 1.354
+x.: logits max 6384.1, row max-min (median) 34.7, top prob median 0.0365
+s.: logits max 25172.3, row max-min (median) 76.3, top prob median 0.4186
+ref out vs hook 0.0
+xn         pcc 1.000000 nrmse 0.00052 maxabs err 0.1536
+yn         pcc 0.999999 nrmse 0.00156 maxabs err 1.187
+x.q        pcc 0.999999 nrmse 0.00207 maxabs err 0.7185
+x.k        pcc 0.999999 nrmse 0.00170 maxabs err 0.8948
+x.v        pcc 0.999997 nrmse 0.00247 maxabs err 0.4141
+x.scores   pcc 0.999996 nrmse 0.00309 maxabs err 36.59
+x.probs    pcc 0.989493 nrmse 0.14625 maxabs err 0.2869
+x.o        pcc 0.999943 nrmse 0.01074 maxabs err 3.341
+x.a        pcc 0.999991 nrmse 0.00473 maxabs err 1.743
+x1         pcc 0.999994 nrmse 0.00357 maxabs err 0.1097
+xn2        pcc 0.999989 nrmse 0.00475 maxabs err 1.463
+s.q        pcc 0.999998 nrmse 0.00225 maxabs err 2.428
+s.k        pcc 0.999997 nrmse 0.00251 maxabs err 2.661
+s.v        pcc 0.999986 nrmse 0.00542 maxabs err 0.2557
+s.scores   pcc 0.999994 nrmse 0.00360 maxabs err 245.4
+s.probs    pcc 0.926779 nrmse 0.37590 maxabs err 1
+s.o        pcc 0.999717 nrmse 0.02381 maxabs err 0.9913
+s.a        pcc 0.999986 nrmse 0.00587 maxabs err 0.2833
+x2         pcc 0.999991 nrmse 0.00414 maxabs err 0.107
+out        pcc 0.999988 nrmse 0.00497 maxabs err 0.1298

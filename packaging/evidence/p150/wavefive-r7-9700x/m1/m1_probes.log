@@ -1,0 +1,5 @@
+{"subject": 1, "n_drop": 48, "radius": 0.095, "zshift": 0.0, "steps": 50, "nmse_zuna": 1.2104072570800781, "nmse_spline": 0.244989812374115, "pcc_zuna": 0.387254694894086}
+upstream layout; missing: ['t9', 't10', 'iz']
+{"subject": 1, "n_drop": 16, "radius": 0.095, "zshift": 0.0, "steps": 50, "layout": "upstream", "nmse_zuna": 0.18245680630207062, "nmse_spline": 0.1405223309993744, "pcc_zuna": 0.9080853909237919}
+upstream layout; missing: ['t9', 't10', 'iz']
+{"subject": 3, "n_drop": 16, "radius": 0.095, "zshift": 0.0, "steps": 50, "layout": "upstream", "nmse_zuna": 0.6735982894897461, "nmse_spline": 0.4949971139431, "pcc_zuna": 0.6575070777875178}

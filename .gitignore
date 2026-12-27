@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.pt
+*.safetensors
+*.npz
+*.npy
+*.egg-info/
+generated/
+eval/cache/
+.ruff_cache/
+eval/

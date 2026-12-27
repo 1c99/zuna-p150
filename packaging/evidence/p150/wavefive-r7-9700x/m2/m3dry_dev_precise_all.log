@@ -1,0 +1,31 @@
+v ref vs cache 0.0
+layer00 pcc 0.999996 nrmse 0.00280 absmax 8.0
+layer01 pcc 0.999948 nrmse 0.01021 absmax 21.4
+layer02 pcc 0.999959 nrmse 0.00903 absmax 29.8
+layer03 pcc 0.999933 nrmse 0.01157 absmax 47.4
+layer04 pcc 0.999947 nrmse 0.01036 absmax 70.6
+layer05 pcc 0.999956 nrmse 0.00941 absmax 104.2
+layer06 pcc 0.999948 nrmse 0.01025 absmax 134.6
+layer07 pcc 0.999944 nrmse 0.01067 absmax 150.3
+layer08 pcc 0.999944 nrmse 0.01062 absmax 171.5
+layer09 pcc 0.999933 nrmse 0.01154 absmax 201.3
+layer10 pcc 0.999814 nrmse 0.01929 absmax 228.7
+layer11 pcc 0.999809 nrmse 0.01953 absmax 261.4
+layer12 pcc 0.999823 nrmse 0.01882 absmax 284.1
+layer13 pcc 0.999824 nrmse 0.01877 absmax 307.1
+layer14 pcc 0.999809 nrmse 0.01954 absmax 323.0
+layer15 pcc 0.999852 nrmse 0.01719 absmax 350.3
+v 0.006962034284835618 per-channel worst:
+worst tokens [1451, 1129, 1963, 235, 2155] chan [43, 41, 43, 43, 43] err [1.0157346878258977e-05, 8.959666956798173e-06, 8.253504347521812e-06, 8.19411434349604e-06, 8.076474841800518e-06] mean err 9.295749805460218e-07
+S001R04@30s {"encoder_eager_s": 0.214, "sample_traced_with_readbacks_s": 11.855, "trace_capture_s": 0.08}
+S002R04@30s {"encoder_eager_s": 0.143, "sample_traced_with_readbacks_s": 11.854, "trace_capture_s": 0.08}
+{"window": "S002R04@30s", "tokens": 2560, "encoder_eager_ms": [142.81884802039713, 143.75784000731073, 142.65946100931615], "sample50_traced_ms": [11852.874758973485, 11851.581109018298, 11854.62631500559], "encoder_eager_median_ms": 142.81884802039713, "sample50_traced_median_ms": 11852.874758973485, "per_step_median_ms": 237.0574951794697}
+RC=0
+S001R04@30s latent {"pcc": {"bf16": 2.6983829177096297e-05, "device": 2.0427043272208678e-05, "floor": 1e-05}, "nrmse": {"bf16": 0.007347112328801586, "device": 0.00639265791463799, "floor": 0.002}}
+S001R04@30s v_t1 {"pcc": {"bf16": 7.891208191923571e-05, "device": 5.7535167045097424e-05, "floor": 1e-05}, "nrmse": {"bf16": 0.012596941117566174, "device": 0.01073141667845035, "floor": 0.002}}
+S001R04@30s v_t05 {"pcc": {"bf16": 5.645815678212429e-05, "device": 5.603559840394734e-05, "floor": 1e-05}, "nrmse": {"bf16": 0.01070100077443847, "device": 0.010593890702817667, "floor": 0.002}}
+S001R04@30s sample50 {"pcc": {"bf16": 0.00013370508958088223, "device": 3.246406012868963e-05, "floor": 1e-05}, "nrmse": {"bf16": 0.016411979041488525, "device": 0.008059891015343773, "floor": 0.002}}
+S002R04@30s latent {"pcc": {"bf16": 2.0693807107230455e-05, "device": 1.8894067372432488e-05, "floor": 1e-05}, "nrmse": {"bf16": 0.006439187309480779, "device": 0.006153009582202882, "floor": 0.002}}
+S002R04@30s v_t1 {"pcc": {"bf16": 2.407726414388467e-05, "device": 1.4702663353460821e-05, "floor": 1e-05}, "nrmse": {"bf16": 0.006943797766323339, "device": 0.005443004849464138, "floor": 0.002}}
+S002R04@30s v_t05 {"pcc": {"bf16": 3.763620835295356e-05, "device": 2.4227631138629135e-05, "floor": 1e-05}, "nrmse": {"bf16": 0.008826961499682677, "device": 0.006962034284835618, "floor": 0.002}}
+S002R04@30s sample50 {"pcc": {"bf16": 0.0003671552864999983, "device": 9.586268911709883e-05, "floor": 1e-05}, "nrmse": {"bf16": 0.0271231673433845, "device": 0.013871097877189023, "floor": 0.002}}

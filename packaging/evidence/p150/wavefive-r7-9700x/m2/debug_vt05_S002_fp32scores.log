@@ -1,0 +1,19 @@
+v ref vs cache 0.0
+layer00 pcc 0.999993 nrmse 0.00387 absmax 8.0
+layer01 pcc 0.996499 nrmse 0.08376 absmax 21.4
+layer02 pcc 0.997483 nrmse 0.07122 absmax 29.8
+layer03 pcc 0.997300 nrmse 0.07389 absmax 47.4
+layer04 pcc 0.997658 nrmse 0.06902 absmax 70.6
+layer05 pcc 0.997886 nrmse 0.06586 absmax 104.2
+layer06 pcc 0.997588 nrmse 0.07132 absmax 134.6
+layer07 pcc 0.997532 nrmse 0.07248 absmax 150.3
+layer08 pcc 0.997774 nrmse 0.06823 absmax 171.5
+layer09 pcc 0.997563 nrmse 0.07034 absmax 201.3
+layer10 pcc 0.997414 nrmse 0.07214 absmax 228.7
+layer11 pcc 0.997168 nrmse 0.07541 absmax 261.4
+layer12 pcc 0.996971 nrmse 0.07801 absmax 284.1
+layer13 pcc 0.996880 nrmse 0.07912 absmax 307.1
+layer14 pcc 0.996703 nrmse 0.08124 absmax 323.0
+layer15 pcc 0.997492 nrmse 0.07083 absmax 350.3
+v 0.02114912842615466 per-channel worst:
+worst tokens [1982, 233, 1963, 2219, 1259] chan [62, 41, 43, 43, 43] err [0.00019232741033192724, 0.0001424299698555842, 0.0001321293821092695, 0.00011136347893625498, 0.00010877096792683005] mean err 8.578217602916993e-06

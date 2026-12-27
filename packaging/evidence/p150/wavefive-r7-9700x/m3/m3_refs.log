@@ -1,0 +1,11 @@
+{"label": "wavefive-r7-9700x", "cpu": "AMD Ryzen 7 9700X 8-Core Processor", "os": "Linux 7.0.0-44-generic", "python": "3.12.12", "torch": "2.11.0+cpu", "numpy": "1.26.4", "aten_cpu_capability": "AVX2", "torch_threads": 8, "interop_threads": 16, "mkl": true, "mkldnn": true, "env": {"ATEN_CPU_CAPABILITY": "avx2", "MKL_CBWR": "AVX2,STRICT", "ONEDNN_MAX_CPU_ISA": "AVX2", "OMP_NUM_THREADS": "8", "MKL_NUM_THREADS": "8"}, "deviations": []}
+03:51:01 S102R04@30s {"fp32_s": 1082.4, "bf16_s": 1136.2}
+04:11:11 S103R04@30s {"fp32_s": 340.8, "bf16_s": 869.2}
+04:35:03 S104R04@30s {"fp32_s": 341.2, "bf16_s": 1090.7}
+04:52:16 S105R04@30s {"fp32_s": 392.3, "bf16_s": 640.5}
+05:05:05 S106R04@30s {"fp32_s": 200.9, "bf16_s": 567.9}
+05:16:00 S107R04@30s {"fp32_s": 189.5, "bf16_s": 465.8}
+05:26:39 S108R04@30s {"fp32_s": 176.0, "bf16_s": 463.0}
+05:37:16 S109R04@30s {"fp32_s": 173.3, "bf16_s": 463.6}
+manifest entries 64 problems []
+RC=0

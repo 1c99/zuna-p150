@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-24 05:38:04",
+ "commit": "af8a5a1",
+ "code_dirty": false,
+ "profile": "accurate",
+ "windows": {
+  "S102R04@30s": {
+   "encoder_eager_s": 0.174,
+   "sample_traced_with_readbacks_s": 6.961,
+   "trace_capture_s": 0.04
+  },
+  "S103R04@30s": {
+   "encoder_eager_s": 0.142,
+   "sample_traced_with_readbacks_s": 6.96,
+   "trace_capture_s": 0.04
+  },
+  "S104R04@30s": {
+   "encoder_eager_s": 0.142,
+   "sample_traced_with_readbacks_s": 6.96,
+   "trace_capture_s": 0.04
+  },
+  "S105R04@30s": {
+   "encoder_eager_s": 0.142,
+   "sample_traced_with_readbacks_s": 6.959,
+   "trace_capture_s": 0.04
+  },
+  "S106R04@30s": {
+   "encoder_eager_s": 0.142,
+   "sample_traced_with_readbacks_s": 6.96,
+   "trace_capture_s": 0.04
+  },
+  "S107R04@30s": {
+   "encoder_eager_s": 0.142,
+   "sample_traced_with_readbacks_s": 6.959,
+   "trace_capture_s": 0.04
+  },
+  "S108R04@30s": {
+   "encoder_eager_s": 0.142,
+   "sample_traced_with_readbacks_s": 6.96,
+   "trace_capture_s": 0.04
+  },
+  "S109R04@30s": {
+   "encoder_eager_s": 0.142,
+   "sample_traced_with_readbacks_s": 6.96,
+   "trace_capture_s": 0.04
+  }
+ },
+ "timing": {
+  "window": "S109R04@30s",
+  "tokens": 2560,
+  "encoder_eager_ms": [
+   142.07544300006703,
+   142.34317297814414,
+   142.2368540079333,
+   142.28035500855185,
+   142.10242198896594
+  ],
+  "sample50_traced_ms": [
+   6959.783996018814,
+   6958.256386016728,
+   6959.259328985354,
+   6958.060464006849,
+   6958.51032299106
+  ],
+  "encoder_eager_median_ms": 142.2368540079333,
+  "sample50_traced_median_ms": 6958.51032299106,
+  "per_step_median_ms": 139.1702064598212
+ }
+}

@@ -1,0 +1,20 @@
+S102R04@30s {"encoder_eager_s": 0.174, "sample_traced_with_readbacks_s": 6.961, "trace_capture_s": 0.04}
+S103R04@30s {"encoder_eager_s": 0.142, "sample_traced_with_readbacks_s": 6.96, "trace_capture_s": 0.04}
+S104R04@30s {"encoder_eager_s": 0.142, "sample_traced_with_readbacks_s": 6.96, "trace_capture_s": 0.04}
+S105R04@30s {"encoder_eager_s": 0.142, "sample_traced_with_readbacks_s": 6.959, "trace_capture_s": 0.04}
+S106R04@30s {"encoder_eager_s": 0.142, "sample_traced_with_readbacks_s": 6.96, "trace_capture_s": 0.04}
+S107R04@30s {"encoder_eager_s": 0.142, "sample_traced_with_readbacks_s": 6.959, "trace_capture_s": 0.04}
+S108R04@30s {"encoder_eager_s": 0.142, "sample_traced_with_readbacks_s": 6.96, "trace_capture_s": 0.04}
+S109R04@30s {"encoder_eager_s": 0.142, "sample_traced_with_readbacks_s": 6.96, "trace_capture_s": 0.04}
+{"window": "S109R04@30s", "tokens": 2560, "encoder_eager_ms": [142.07544300006703, 142.34317297814414, 142.2368540079333, 142.28035500855185, 142.10242198896594], "sample50_traced_ms": [6959.783996018814, 6958.256386016728, 6959.259328985354, 6958.060464006849, 6958.51032299106], "encoder_eager_median_ms": 142.2368540079333, "sample50_traced_median_ms": 6958.51032299106, "per_step_median_ms": 139.1702064598212}
+DEVICE_RC=0
+latent_pcc       PASS         d_dev 2.2626032808337193e-05  e_ref 2.6775398584866217e-05  bound 5.0163097877299324e-05  d_device 2.2626e-05 <= 1.5 * 2.67754e-05 + 1e-05
+latent_nrmse     PASS         d_dev 0.006731915372732879  e_ref 0.007319566588935729  bound 0.012979349883403593  d_device 0.00673192 <= 1.5 * 0.00731957 + 0.002
+v_t1_pcc         PASS         d_dev 4.6516199001311875e-05  e_ref 9.971721671608869e-05  bound 0.00015957582507413303  d_device 4.65162e-05 <= 1.5 * 9.97172e-05 + 1e-05
+v_t1_nrmse       PASS         d_dev 0.00964684648706699  e_ref 0.01412190348113853  bound 0.023182855221707793  d_device 0.00964685 <= 1.5 * 0.0141219 + 0.002
+v_t05_pcc        PASS         d_dev 2.93142085057152e-05  e_ref 5.288146804349747e-05  bound 8.93222020652462e-05  d_device 2.93142e-05 <= 1.5 * 5.28815e-05 + 1e-05
+v_t05_nrmse      PASS         d_dev 0.0076585363491132085  e_ref 0.010354538032179337  bound 0.017531807048269003  d_device 0.00765854 <= 1.5 * 0.0103545 + 0.002
+sample50_pcc     PASS         d_dev 0.000892750348313931  e_ref 0.002177722354534284  bound 0.003276583531801426  d_device 0.00089275 <= 1.5 * 0.00217772 + 1e-05
+sample50_nrmse   PASS         d_dev 0.042255733963260836  e_ref 0.06604832023284027  bound 0.1010724803492604  d_device 0.0422557 <= 1.5 * 0.0660483 + 0.002
+VERDICT PASS | recon NMSE of dropped channels (mean): {"spline": 0.41560436598956585, "fp32": 1.0097415298223495, "bf16": 1.0066980570554733, "device": 1.0005949884653091}
+GATE_RC=0

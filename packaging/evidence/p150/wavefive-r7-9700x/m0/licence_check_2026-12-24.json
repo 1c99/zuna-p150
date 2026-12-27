@@ -1,0 +1,87 @@
+{
+ "what": "Licence check of the weights Zyphra/ZUNA1.1 at commit 10b9d6c8285ab808685f079f586bdafe3ad2c9a3: values copied from three files saved from the Hugging Face Hub on 2026-12-24 (times below are the saved files' modification times). Written on 2026-12-26 from those saved files; nothing was downloaded again. The saved files are not in this repository; their size and sha256 identify them.",
+ "repo": "Zyphra/ZUNA1.1",
+ "revision": "10b9d6c8285ab808685f079f586bdafe3ad2c9a3",
+ "sources": [
+  {
+   "saved_as": "Zyphra_ZUNA1.1.json",
+   "kind": "Hub API model information (JSON, with blob ids)",
+   "saved": "2026-12-24 01:53:00 +0900",
+   "bytes": 1981,
+   "sha256": "92181c739374d907d8395f2403c794f56919dbd4228420b22c68459dbb41ffdb"
+  },
+  {
+   "saved_as": "model.json",
+   "kind": "Hub API model information (JSON)",
+   "saved": "2026-12-24 15:03:40 +0900",
+   "bytes": 1030,
+   "sha256": "686fda0491c7bb7801c66fa2b3c02cd8cd95a63b9f357b7601f008eed3521c2e"
+  },
+  {
+   "saved_as": "hf_readme.md",
+   "kind": "model card README.md",
+   "saved": "2026-12-24 15:03:48 +0900",
+   "bytes": 3666,
+   "sha256": "936608df522da4a757fdd53c0f9007fda6cd1b39aa25c70e196cf411f34767c3"
+  }
+ ],
+ "model_card": {
+  "from": "hf_readme.md",
+  "git_blob": "f7c7fcaa2ad0b0ffb8b60a012a0c59c6a61b5b41",
+  "git_blob_equals_hub_tree": "m0/hub_tree_10b9d6c.json lists README.md with this oid",
+  "front_matter_lines_1_3": [
+   "---",
+   "license: apache-2.0",
+   "---"
+  ],
+  "licence_sentence": {
+   "line": 22,
+   "quote": "ZUNA1.1 is released under the highly permissive Apache 2.0 license."
+  },
+  "disclaimer_first_two_sentences": {
+   "line": 62,
+   "quote": "This software and related services (\"Services\") are provided for research use only and are not intended for use in the diagnosis, cure, mitigation, treatment, or prevention of any disease or health condition. The Services have not been validated for any medical or clinical use."
+  }
+ },
+ "hub_api": [
+  {
+   "from": "Zyphra_ZUNA1.1.json",
+   "id": "Zyphra/ZUNA1.1",
+   "sha": "10b9d6c8285ab808685f079f586bdafe3ad2c9a3",
+   "private": false,
+   "gated": false,
+   "disabled": false,
+   "lastModified": "2026-08-06T21:54:41.000Z",
+   "cardData": {
+    "license": "apache-2.0"
+   },
+   "license_tags": [
+    "license:apache-2.0"
+   ],
+   "siblings_README.md": {
+    "rfilename": "README.md",
+    "blobId": "f7c7fcaa2ad0b0ffb8b60a012a0c59c6a61b5b41",
+    "size": 3666
+   }
+  },
+  {
+   "from": "model.json",
+   "id": "Zyphra/ZUNA1.1",
+   "sha": "10b9d6c8285ab808685f079f586bdafe3ad2c9a3",
+   "private": false,
+   "gated": false,
+   "disabled": false,
+   "lastModified": "2026-08-06T21:54:41.000Z",
+   "cardData": {
+    "license": "apache-2.0"
+   },
+   "license_tags": [
+    "license:apache-2.0"
+   ],
+   "siblings_README.md": {
+    "rfilename": "README.md"
+   }
+  }
+ ],
+ "result": "Both API snapshots give sha 10b9d6c8285ab808685f079f586bdafe3ad2c9a3, gated false, private false and cardData.license apache-2.0; the card at blob f7c7fcaa2ad0b0ffb8b60a012a0c59c6a61b5b41 declares license: apache-2.0 and says ZUNA1.1 is released under the Apache 2.0 license. Its disclaimer limits Zyphra's software and services to research use."
+}

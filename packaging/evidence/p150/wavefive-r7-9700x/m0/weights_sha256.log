@@ -1,0 +1,12 @@
+# ZUNA1.1 weight files on disk, 2026-12-24 15:06:44 KST
+# size, modification time, name
+819  2026-12-24 02:24:48.559479416 +0900  config.json
+59167  2026-12-24 02:24:48.831969713 +0900  model.safetensors.index.json
+1528504816  2026-12-24 02:25:10.653816970 +0900  model-00001-of-00001.safetensors
+# sha256sum
+5cbdcd12ab5e3298950836ed23e0eb1d2623ba349cab7baa9c1e08d54beb2de4  config.json
+bd8d3143693acbbc2a8a29d5ba19a179e03f29825c259ee1a16ddb6c73acb808  model.safetensors.index.json
+295fcddb42ab4623dc1346fba12176798d97ab95389c666907e32cbce23f7f33  model-00001-of-00001.safetensors
+# git hash-object (git blob sha1)
+562fc5e2c84f0c777b2f83dcd518c88a5fffa242  config.json
+9b53809d701db56545badeceeb27d48d267c5683  model.safetensors.index.json
