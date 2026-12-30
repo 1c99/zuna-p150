@@ -29,7 +29,14 @@ Third-party code used or followed
   MNE-Python (https://github.com/mne-tools/mne-python), BSD 3-Clause, "Copyright 2011-2025 MNE-Python authors".
   code/tt_zuna/spline.py is adapted from its mne/channels/interpolation.py (_calc_g and _make_interpolation_matrix),
   with 7 Legendre terms where MNE's default is 50. The FIR high-pass in code/tt_zuna/data.py follows MNE's default
-  design and is this port's own code. No MNE file is included. MNE's licence is quoted below.
+  design and is this port's own code. No MNE file is included. The template layout downloads one, `colin27_1020.elc`, from MNE-Python (BSD-3-Clause) at
+  commit bf67729b805865b5bb0f2f97621e416278efd1b2. MNE's montage README says the file is also available in FieldTrip
+  (GPL-3.0). MNE's licence is quoted below.
+  The 12 numbers of the template's head transform (data.HEAD_TRANSFORM) come from the three fsaverage points (nasion,
+  LPA, RPA) in MNE-Python 1.13.2's mne/data/fsaverage/fsaverage-fiducials.fif, turned into MNE's head frame by MNE's
+  get_ras_to_neuromag_trans (code/scripts/head_transform.py, record v020/head_transform.json).
+  The 3 numbers of the template's spline origin (data.ORIGIN_M) come from this port's own run of MNE 1.13.2's
+  mne.bem.fit_sphere_to_headshape on MNE's standard_1020 montage (code/scripts/layout_positions.py).
   tt-metal / TTNN (18b718f8cc9c9f15ecec754e28489d1dc915dd81), Tenstorrent, Apache-2.0, unmodified.
   tt-med-common (code/tt_zuna/_vendor/tt_med_common), the shared code of the tt-med ports, Apache-2.0.
 

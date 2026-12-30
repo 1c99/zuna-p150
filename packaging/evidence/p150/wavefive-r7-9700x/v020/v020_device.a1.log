@@ -1,0 +1,37 @@
+S001R04@30s {"encoder_eager_s": 0.264, "sample_traced_with_readbacks_s": 6.967, "trace_capture_s": 0.04}
+S002R04@30s {"encoder_eager_s": 0.142, "sample_traced_with_readbacks_s": 6.96, "trace_capture_s": 0.04}
+S003R04@30s {"encoder_eager_s": 0.142, "sample_traced_with_readbacks_s": 6.959, "trace_capture_s": 0.04}
+S004R04@30s {"encoder_eager_s": 0.142, "sample_traced_with_readbacks_s": 6.96, "trace_capture_s": 0.04}
+S102R04@30s {"encoder_eager_s": 0.142, "sample_traced_with_readbacks_s": 6.96, "trace_capture_s": 0.04}
+S103R04@30s {"encoder_eager_s": 0.142, "sample_traced_with_readbacks_s": 6.961, "trace_capture_s": 0.04}
+S104R04@30s {"encoder_eager_s": 0.142, "sample_traced_with_readbacks_s": 6.96, "trace_capture_s": 0.04}
+S105R04@30s {"encoder_eager_s": 0.142, "sample_traced_with_readbacks_s": 6.961, "trace_capture_s": 0.04}
+S106R04@30s {"encoder_eager_s": 0.142, "sample_traced_with_readbacks_s": 6.961, "trace_capture_s": 0.04}
+S107R04@30s {"encoder_eager_s": 0.142, "sample_traced_with_readbacks_s": 6.961, "trace_capture_s": 0.04}
+S108R04@30s {"encoder_eager_s": 0.142, "sample_traced_with_readbacks_s": 6.961, "trace_capture_s": 0.04}
+S109R04@30s {"encoder_eager_s": 0.142, "sample_traced_with_readbacks_s": 6.96, "trace_capture_s": 0.05}
+{"window": "S109R04@30s", "tokens": 2560, "encoder_eager_ms": [142.071548034437, 142.28649903088808, 142.19461602624506, 142.06756697967649, 142.01687194872648], "sample50_traced_ms": [6959.041850990616, 6959.637442952953, 6959.35775001999, 6959.678017999977, 6959.499554010108], "encoder_eager_median_ms": 142.071548034437, "sample50_traced_median_ms": 6959.499554010108, "per_step_median_ms": 139.18999108020216}
+	Command being timed: "timeout -k 60 5400 env -u ATEN_CPU_CAPABILITY -u MKL_CBWR -u ONEDNN_MAX_CPU_ISA -u MKL_NUM_THREADS OMP_NUM_THREADS=4 python code/scripts/m3_device.py --weights ~/data/zuna-p150/raw/zuna11/model-00001-of-00001.safetensors --config ~/data/zuna-p150/raw/zuna11/config.json --layout template --elc ~/jobs/zuna-mne/venv/lib/python3.12/site-packages/mne/channels/data/montages/colin27_1020.elc --subjects 1 2 3 4 102 103 104 105 106 107 108 109 --root eval/cache/v020 --trace-region 1500000000 --out packaging/evidence/p150/wavefive-r7-9700x/v020/v020_device.a1.json"
+	User time (seconds): 131.99
+	System time (seconds): 1.08
+	Percent of CPU this job got: 101%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:11.65
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3298440
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4522
+	Minor (reclaiming a frame) page faults: 847914
+	Voluntary context switches: 162612
+	Involuntary context switches: 2025
+	Swaps: 0
+	File system inputs: 3449240
+	File system outputs: 281984
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+RC=0 2026-12-28 17:11:39 KST

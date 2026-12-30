@@ -68,7 +68,7 @@ def main() -> None:
            "windows": []}
     model = load(a.weights, a.config, torch.float32)
 
-    w = samples.window(1)
+    w = samples.window(1, layout="idealised")
     t0 = time.time()
     got = score(w.signal, sample(model, w, w.tok_idx), w.drop, [i for i in range(64) if i not in w.drop])
     res["control"] = {"window": w.key, "layout": "idealised sphere", "m1_nmse_dropped": old[w.key]["zuna"],
@@ -78,7 +78,7 @@ def main() -> None:
         raise SystemExit("control failed: the M1 number is not reproduced; nothing scored")
 
     for s in samples.DEV_SUBJECTS + samples.GATE_SUBJECTS:
-        w = samples.window(s)
+        w = samples.window(s, layout="idealised")
         assert [n.upper() for n in w.names] == p["names"], "channel order"
         tok, tok_idx, chan, _ = data.tokenize(w.signal, data.discretize(pos))
         assert torch.equal(tok[None], w.tokens) and torch.equal(chan, w.chan)

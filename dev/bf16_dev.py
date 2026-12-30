@@ -18,7 +18,7 @@ torch.set_num_threads(8)
 m16 = load(W + "model-00001-of-00001.safetensors", W + "config.json", torch.bfloat16)
 for s in map(int, sys.argv[1:]):
     assert s in samples.DEV_SUBJECTS
-    w = samples.window(s)
+    w = samples.window(s, layout="idealised")
     f = torch.load(root / f"{w.key}.fp32.pt")
     p = root / f"{w.key}.bf16.pt"
     b = torch.load(p) if p.exists() else gate.cpu_outputs(m16, w, lat_fp32=f["latent"])

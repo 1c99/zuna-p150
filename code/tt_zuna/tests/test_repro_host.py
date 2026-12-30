@@ -336,3 +336,13 @@ def test_script_has_no_home_path_and_no_dev_file():
     assert "~" not in text and "$HOME" not in text and "/home/" not in text
     assert not re.search(r"(^|[\s\"'=])dev/", text)
     assert os.access(SCRIPT, os.X_OK)
+
+
+@pytest.mark.skipif(shutil.which("bash") is None or not _GIT, reason="needs bash, git and a git clone")
+def test_every_model_step_runs_the_idealised_layout(tmp_path):
+    w, e = _fake_inputs(tmp_path)
+    r = subprocess.run(["bash", str(SCRIPT), "--dry-run", "--steps", "inputs,m1,refs,device,gate,compare", "--weights",
+                        str(w), "--eegmmidb", str(e), "--out", str(tmp_path / "out")], capture_output=True, text=True)
+    lines = {ln.split("]")[0].strip("["): ln for ln in r.stdout.splitlines() if ln.startswith("[")}
+    for step in ("m1", "refs", "device", "gate"):
+        assert "--layout idealised" in lines[step], r.stdout

@@ -35,6 +35,8 @@ class Window:
     chan: torch.Tensor        # [L]
     drop: list[int]
     noise: torch.Tensor       # [1, L, 32] initial sampler noise, already x 0.1
+    layout: str               # key of data.LAYOUTS
+    spline_pos: np.ndarray    # [64, 3] the input of spline.interpolate for this layout
 
     @property
     def key(self) -> str:
@@ -50,7 +52,7 @@ def noise_for(subject: int, L: int) -> torch.Tensor:
     return 0.1 * torch.randn(1, L, 32, generator=g)
 
 
-def window(subject: int, base: Path | None = None) -> Window:
+def window(subject: int, base: Path | None = None, layout: str = data.DEFAULT_LAYOUT, elc=None) -> Window:
     p = (base or root()) / f"S{subject:03d}" / f"S{subject:03d}{RUN}.edf"
     labels, sfreq, x = data.read_edf(p)
     names = [data.clean_label(v) for v in labels]
@@ -59,12 +61,12 @@ def window(subject: int, base: Path | None = None) -> Window:
     x = data.highpass(data.resample(x, sfreq))
     a = int(round(START_S * data.SFREQ))
     seg = data.normalize_segment(x[:, a:a + int(WINDOW_S * data.SFREQ)])
-    pos = data.montage_1010(names)
+    pos, spline_pos = data.LAYOUTS[layout](names, elc)
     tok, tok_idx, chan, _ = data.tokenize(seg, data.discretize(pos))
     drop = drop_channels(subject)
     enc = data.mask_channels(tok, chan, drop)
     return Window(subject, names, seg, pos, tok[None], enc[None], tok_idx, chan, drop,
-                  noise_for(subject, tok.shape[0]))
+                  noise_for(subject, tok.shape[0]), layout, spline_pos)
 
 
 def nmse(truth: np.ndarray, pred: np.ndarray) -> float:

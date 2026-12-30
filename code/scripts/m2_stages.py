@@ -13,7 +13,7 @@ from pathlib import Path
 
 import torch
 
-from tt_zuna import gate, samples
+from tt_zuna import data, gate, samples
 from tt_zuna._vendor.tt_med_common import metrics
 from tt_zuna._vendor.tt_med_common.device import open_p150
 from tt_zuna.reference import load
@@ -29,6 +29,7 @@ ap.add_argument("--trace", nargs="*", default=[], choices=["step", "loop"], help
 ap.add_argument("--trace-region", type=int, default=64 << 20)
 ap.add_argument("--cache", default="eval/cache/dev")
 ap.add_argument("--out", required=True)
+data.add_layout_args(ap)
 a = ap.parse_args()
 assert a.subject in samples.DEV_SUBJECTS, "M2 uses development windows only"
 torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "8")))
@@ -46,7 +47,7 @@ def stage(name, ref, dev):
 
 
 model = load(a.weights, a.config, torch.float32)
-w = samples.window(a.subject)
+w = samples.window(a.subject, layout=a.layout, elc=a.elc)
 L = w.tokens.shape[1]
 enc_ref = {}
 with torch.no_grad():
@@ -109,7 +110,7 @@ with open_p150(trace_region_size=a.trace_region if a.trace else 0) as device:
         res["times_ms"][f"step_eager_{k}"] = 1e3 * (time.time() - t0)
     del zz
 
-    cache = Path(a.cache) / f"{w.key}.fp32.pt"
+    cache = data.layout_dir(a.cache, a.layout) / f"{w.key}.fp32.pt"
     ref_out = torch.load(cache) if cache.exists() else None
     if a.steps:
         ctx2 = tt.context(lat_d, w.tok_idx)

@@ -1,0 +1,1041 @@
+{
+ "schema": "tt-med/reference-manifest/v2",
+ "port": "zuna-p150",
+ "port_commit": "9c2be8df8dc014bcc17d16d4b1660c6eb9163a40",
+ "host": {
+  "label": "wavefive-r7-9700x",
+  "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+  "os": "Linux 7.0.0-44-generic",
+  "python": "3.12.12",
+  "torch": "2.11.0+cpu",
+  "numpy": "1.26.4",
+  "aten_cpu_capability": "AVX2",
+  "torch_threads": 8,
+  "interop_threads": 16,
+  "mkl": true,
+  "mkldnn": true,
+  "env": {
+   "ATEN_CPU_CAPABILITY": "avx2",
+   "MKL_CBWR": "AVX2,STRICT",
+   "ONEDNN_MAX_CPU_ISA": "AVX2",
+   "OMP_NUM_THREADS": "8",
+   "MKL_NUM_THREADS": "8"
+  },
+  "deviations": []
+ },
+ "entries": [
+  {
+   "role": "fp32",
+   "sample": "S001R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S001R04@30s.fp32.pt",
+   "sha256": "2f5082c45a10aaac3b0e414195c88c17589d63bf738d96f39612218e013f35a5",
+   "bytes": 1969153,
+   "tensor_sha256": "0e80f5393218c01481e3a6b3ab415d6926fe312446da55126f76a9cae2a89b90"
+  },
+  {
+   "role": "fp32",
+   "sample": "S001R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S001R04@30s.fp32.pt",
+   "sha256": "2f5082c45a10aaac3b0e414195c88c17589d63bf738d96f39612218e013f35a5",
+   "bytes": 1969153,
+   "tensor_sha256": "16b8bac41581fd0b4cedfbe2727815d0536950ffae409fe187b864ccfd655c76"
+  },
+  {
+   "role": "fp32",
+   "sample": "S001R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S001R04@30s.fp32.pt",
+   "sha256": "2f5082c45a10aaac3b0e414195c88c17589d63bf738d96f39612218e013f35a5",
+   "bytes": 1969153,
+   "tensor_sha256": "3214544cce5a67d1088a52340402cf8f1c4b5ce464e02dd63eb2ffc900924fa5"
+  },
+  {
+   "role": "fp32",
+   "sample": "S001R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S001R04@30s.fp32.pt",
+   "sha256": "2f5082c45a10aaac3b0e414195c88c17589d63bf738d96f39612218e013f35a5",
+   "bytes": 1969153,
+   "tensor_sha256": "f50b0f0a263f675ccf09aaa25177e58f3549120b1be27a3e0f5f78feacd6cdf7"
+  },
+  {
+   "role": "bf16",
+   "sample": "S001R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S001R04@30s.bf16.pt",
+   "sha256": "ceb323dc2654708c43b170332e3231b82f52dc07a4b2306e3b75019701307710",
+   "bytes": 1969153,
+   "tensor_sha256": "4dd498d3ce209535ad0e55eccff3d891842bb0dd343fb6f5fae3c9a1071a7054"
+  },
+  {
+   "role": "bf16",
+   "sample": "S001R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S001R04@30s.bf16.pt",
+   "sha256": "ceb323dc2654708c43b170332e3231b82f52dc07a4b2306e3b75019701307710",
+   "bytes": 1969153,
+   "tensor_sha256": "daefbd98d486e04a3d8b51bd48cf55ab13255b17a3bc77781f9f4969da594118"
+  },
+  {
+   "role": "bf16",
+   "sample": "S001R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S001R04@30s.bf16.pt",
+   "sha256": "ceb323dc2654708c43b170332e3231b82f52dc07a4b2306e3b75019701307710",
+   "bytes": 1969153,
+   "tensor_sha256": "efdac34132856575390d321babcba9482ae4adf6a558d341348cbd919b2cea17"
+  },
+  {
+   "role": "bf16",
+   "sample": "S001R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S001R04@30s.bf16.pt",
+   "sha256": "ceb323dc2654708c43b170332e3231b82f52dc07a4b2306e3b75019701307710",
+   "bytes": 1969153,
+   "tensor_sha256": "512b7ef1576db40e956ecedab85b434c56fca4ac3078d8987261ecae27069811"
+  },
+  {
+   "role": "fp32",
+   "sample": "S002R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S002R04@30s.fp32.pt",
+   "sha256": "23fb939289ca202219f200a1feaf3ef7d011dd3bfd5f89fc65b9fca56efc000a",
+   "bytes": 1969153,
+   "tensor_sha256": "c44d246005841c6c251d9cfca65e7966449c3ef845ab73377918e0dc30fce9c0"
+  },
+  {
+   "role": "fp32",
+   "sample": "S002R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S002R04@30s.fp32.pt",
+   "sha256": "23fb939289ca202219f200a1feaf3ef7d011dd3bfd5f89fc65b9fca56efc000a",
+   "bytes": 1969153,
+   "tensor_sha256": "e4f4c8b2b2dbd30dc3048580f7e484025bbf54153413f8981d411e61fc4180c3"
+  },
+  {
+   "role": "fp32",
+   "sample": "S002R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S002R04@30s.fp32.pt",
+   "sha256": "23fb939289ca202219f200a1feaf3ef7d011dd3bfd5f89fc65b9fca56efc000a",
+   "bytes": 1969153,
+   "tensor_sha256": "a7b711ef81b05dbaa86bb6978d981284a783e18d13f797384a3d4c34d687ee59"
+  },
+  {
+   "role": "fp32",
+   "sample": "S002R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S002R04@30s.fp32.pt",
+   "sha256": "23fb939289ca202219f200a1feaf3ef7d011dd3bfd5f89fc65b9fca56efc000a",
+   "bytes": 1969153,
+   "tensor_sha256": "8ce0cbd9107067677ce330b57d0c1148fa57c9c80ee71d6aa7e8f54314fd14d2"
+  },
+  {
+   "role": "bf16",
+   "sample": "S002R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S002R04@30s.bf16.pt",
+   "sha256": "da56423963824931eb0d83f09c98eb40af9f89e466800a07e3d6a872fbae220a",
+   "bytes": 1969153,
+   "tensor_sha256": "08846c4ed2008170f9965e030c2e114f4f445016df2914792393d0e1a3e49bd0"
+  },
+  {
+   "role": "bf16",
+   "sample": "S002R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S002R04@30s.bf16.pt",
+   "sha256": "da56423963824931eb0d83f09c98eb40af9f89e466800a07e3d6a872fbae220a",
+   "bytes": 1969153,
+   "tensor_sha256": "cc278071042dfcf94b59a2ad0d70b1c40d6b5f8834cbc8af43a55df9138c2651"
+  },
+  {
+   "role": "bf16",
+   "sample": "S002R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S002R04@30s.bf16.pt",
+   "sha256": "da56423963824931eb0d83f09c98eb40af9f89e466800a07e3d6a872fbae220a",
+   "bytes": 1969153,
+   "tensor_sha256": "6fa0cd7280b1a230436aef4ec0db0fdb096600de18e35ef7f3bf5953ff1f6bd6"
+  },
+  {
+   "role": "bf16",
+   "sample": "S002R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S002R04@30s.bf16.pt",
+   "sha256": "da56423963824931eb0d83f09c98eb40af9f89e466800a07e3d6a872fbae220a",
+   "bytes": 1969153,
+   "tensor_sha256": "3f592c56ac9550234fbb110758b3c3595e9467beaea965147773c777c437ab19"
+  },
+  {
+   "role": "fp32",
+   "sample": "S003R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S003R04@30s.fp32.pt",
+   "sha256": "dc2310c71cfd8b4a1978c98123886b67fa73fa66341d744a75ec53301c620af3",
+   "bytes": 1969153,
+   "tensor_sha256": "7b165d34317cae5dd2dc06659b994cf80a7a2ebdccffb7348e279e2a5aa7c7a7"
+  },
+  {
+   "role": "fp32",
+   "sample": "S003R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S003R04@30s.fp32.pt",
+   "sha256": "dc2310c71cfd8b4a1978c98123886b67fa73fa66341d744a75ec53301c620af3",
+   "bytes": 1969153,
+   "tensor_sha256": "4a862140304feac0bfd8727fca71d0fed09e020967db165d2fb5fdf97a82e19d"
+  },
+  {
+   "role": "fp32",
+   "sample": "S003R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S003R04@30s.fp32.pt",
+   "sha256": "dc2310c71cfd8b4a1978c98123886b67fa73fa66341d744a75ec53301c620af3",
+   "bytes": 1969153,
+   "tensor_sha256": "eeedce9e1294a26bbecde7d63d66bae7b19926ee32b5ff1963ed094218a7764a"
+  },
+  {
+   "role": "fp32",
+   "sample": "S003R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S003R04@30s.fp32.pt",
+   "sha256": "dc2310c71cfd8b4a1978c98123886b67fa73fa66341d744a75ec53301c620af3",
+   "bytes": 1969153,
+   "tensor_sha256": "0a1ce0814aa48dafad17c2f8a0587b173e56b3aeb3c948352280dd8d8137421e"
+  },
+  {
+   "role": "bf16",
+   "sample": "S003R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S003R04@30s.bf16.pt",
+   "sha256": "3c398019ee28a4d4dc692d97f098589fe620b2908a1c6841c688495f0d885db9",
+   "bytes": 1969153,
+   "tensor_sha256": "ebf51069ba6cb67378fc87a9331a766e58b50cb94c22478cd9e045d05cc1b6e3"
+  },
+  {
+   "role": "bf16",
+   "sample": "S003R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S003R04@30s.bf16.pt",
+   "sha256": "3c398019ee28a4d4dc692d97f098589fe620b2908a1c6841c688495f0d885db9",
+   "bytes": 1969153,
+   "tensor_sha256": "f32d55dfd78123681c595cec4d549af322aae8acd28e553815edb876acd08efa"
+  },
+  {
+   "role": "bf16",
+   "sample": "S003R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S003R04@30s.bf16.pt",
+   "sha256": "3c398019ee28a4d4dc692d97f098589fe620b2908a1c6841c688495f0d885db9",
+   "bytes": 1969153,
+   "tensor_sha256": "5535f94d853eb6a288a2f12215a0abc2144885fbf680e756b722587f34beda72"
+  },
+  {
+   "role": "bf16",
+   "sample": "S003R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S003R04@30s.bf16.pt",
+   "sha256": "3c398019ee28a4d4dc692d97f098589fe620b2908a1c6841c688495f0d885db9",
+   "bytes": 1969153,
+   "tensor_sha256": "9afa03aba7d473fa395bccaacf3264eb63af3a811de2370ca77fa40213913d86"
+  },
+  {
+   "role": "fp32",
+   "sample": "S004R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S004R04@30s.fp32.pt",
+   "sha256": "ddf2660881871b008defb1c0c6431b4f9643f65153de6e9b949639380e1008a3",
+   "bytes": 1969153,
+   "tensor_sha256": "1ebf3b38cc772f2579cd95eb32c9e97a1f2d8cb1ef13431746811b3a1ce7e6b9"
+  },
+  {
+   "role": "fp32",
+   "sample": "S004R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S004R04@30s.fp32.pt",
+   "sha256": "ddf2660881871b008defb1c0c6431b4f9643f65153de6e9b949639380e1008a3",
+   "bytes": 1969153,
+   "tensor_sha256": "8267821056b90af6e76d4f6e0bf6d496049dbe229994f8adcda8ed68fe2fa928"
+  },
+  {
+   "role": "fp32",
+   "sample": "S004R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S004R04@30s.fp32.pt",
+   "sha256": "ddf2660881871b008defb1c0c6431b4f9643f65153de6e9b949639380e1008a3",
+   "bytes": 1969153,
+   "tensor_sha256": "6258be2ba339c4cd9438291bf2214d1ccdbde8a5d77466f8cf24d3caf51ab369"
+  },
+  {
+   "role": "fp32",
+   "sample": "S004R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S004R04@30s.fp32.pt",
+   "sha256": "ddf2660881871b008defb1c0c6431b4f9643f65153de6e9b949639380e1008a3",
+   "bytes": 1969153,
+   "tensor_sha256": "786d4df5ac3e4b0e1f85969071792182d21f10cd06c9d790fb98563eb468f8a2"
+  },
+  {
+   "role": "bf16",
+   "sample": "S004R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S004R04@30s.bf16.pt",
+   "sha256": "1ad482a789b8ef407e3aa9312c5de49b7bb1a26903f5f1d14ea274cfd9b4c4a8",
+   "bytes": 1969153,
+   "tensor_sha256": "c37fb978b542905cd9c28231d57ca259fa452dca44a35758eff2c3860b7d1908"
+  },
+  {
+   "role": "bf16",
+   "sample": "S004R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S004R04@30s.bf16.pt",
+   "sha256": "1ad482a789b8ef407e3aa9312c5de49b7bb1a26903f5f1d14ea274cfd9b4c4a8",
+   "bytes": 1969153,
+   "tensor_sha256": "dd82becae8042afc5556c7018a94c7a7c501709cdebb1bac598efdc89e334163"
+  },
+  {
+   "role": "bf16",
+   "sample": "S004R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S004R04@30s.bf16.pt",
+   "sha256": "1ad482a789b8ef407e3aa9312c5de49b7bb1a26903f5f1d14ea274cfd9b4c4a8",
+   "bytes": 1969153,
+   "tensor_sha256": "5743fb48017ca9f19455d77977a7e59fb90b68f9ffa7d2ed745c309dfc05a64f"
+  },
+  {
+   "role": "bf16",
+   "sample": "S004R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S004R04@30s.bf16.pt",
+   "sha256": "1ad482a789b8ef407e3aa9312c5de49b7bb1a26903f5f1d14ea274cfd9b4c4a8",
+   "bytes": 1969153,
+   "tensor_sha256": "8337ff08d0019c467af0ff0c7c430b4ea972b8deb324b7dcff354ae21179edfb"
+  },
+  {
+   "role": "fp32",
+   "sample": "S102R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S102R04@30s.fp32.pt",
+   "sha256": "9499169af77a86d6469605e04996506ba1a952a60423c8eee0ab9ba5d4b74e85",
+   "bytes": 1969153,
+   "tensor_sha256": "47bf4787c3f3e06550c01776bbb65a630d13d475ce488a97828a6b53ac31e245"
+  },
+  {
+   "role": "fp32",
+   "sample": "S102R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S102R04@30s.fp32.pt",
+   "sha256": "9499169af77a86d6469605e04996506ba1a952a60423c8eee0ab9ba5d4b74e85",
+   "bytes": 1969153,
+   "tensor_sha256": "413b8d7ec2618551f991bb1f2d51181148ba646c960d78b029a10e0aced447b3"
+  },
+  {
+   "role": "fp32",
+   "sample": "S102R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S102R04@30s.fp32.pt",
+   "sha256": "9499169af77a86d6469605e04996506ba1a952a60423c8eee0ab9ba5d4b74e85",
+   "bytes": 1969153,
+   "tensor_sha256": "2055c992243257c0f010251d44173b14ffb39a6f78759c0ac48105f9f0c4b535"
+  },
+  {
+   "role": "fp32",
+   "sample": "S102R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S102R04@30s.fp32.pt",
+   "sha256": "9499169af77a86d6469605e04996506ba1a952a60423c8eee0ab9ba5d4b74e85",
+   "bytes": 1969153,
+   "tensor_sha256": "f385a236c33cc727af4be9633910105a5d7c9223bd9f130030c0f296c03334be"
+  },
+  {
+   "role": "bf16",
+   "sample": "S102R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S102R04@30s.bf16.pt",
+   "sha256": "2dd00570310043d7e618cd743d5bae321300000be64b7bad9fe1eba636f0464d",
+   "bytes": 1969153,
+   "tensor_sha256": "5b38c2aacfb5731604274792bb0380f4f847ea50633e6cd3e0e94d5e833888b7"
+  },
+  {
+   "role": "bf16",
+   "sample": "S102R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S102R04@30s.bf16.pt",
+   "sha256": "2dd00570310043d7e618cd743d5bae321300000be64b7bad9fe1eba636f0464d",
+   "bytes": 1969153,
+   "tensor_sha256": "9ec1d17bc4714df5cae254a87be32958b7652946975062e8f718dbb310ed7277"
+  },
+  {
+   "role": "bf16",
+   "sample": "S102R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S102R04@30s.bf16.pt",
+   "sha256": "2dd00570310043d7e618cd743d5bae321300000be64b7bad9fe1eba636f0464d",
+   "bytes": 1969153,
+   "tensor_sha256": "6952a1cfa54b6b19902fcfbd4038d91703599af449a06e1b882e977dfaf12d13"
+  },
+  {
+   "role": "bf16",
+   "sample": "S102R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S102R04@30s.bf16.pt",
+   "sha256": "2dd00570310043d7e618cd743d5bae321300000be64b7bad9fe1eba636f0464d",
+   "bytes": 1969153,
+   "tensor_sha256": "19153dae1c3e1e619566bf6ccbd34ef500a25769e2b71c70fb7c78e798c688b7"
+  },
+  {
+   "role": "fp32",
+   "sample": "S103R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S103R04@30s.fp32.pt",
+   "sha256": "7f07f10c474e743f97014258144027eff04d5c7a4c074efea391795e4603475c",
+   "bytes": 1969153,
+   "tensor_sha256": "ff57fb19b2970625c42049798af2159f648877d5c26893486eeb6b11ee4c5347"
+  },
+  {
+   "role": "fp32",
+   "sample": "S103R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S103R04@30s.fp32.pt",
+   "sha256": "7f07f10c474e743f97014258144027eff04d5c7a4c074efea391795e4603475c",
+   "bytes": 1969153,
+   "tensor_sha256": "c5617838f4b10a6666183404973dc422b73767d8c367cfd625fe41376966095b"
+  },
+  {
+   "role": "fp32",
+   "sample": "S103R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S103R04@30s.fp32.pt",
+   "sha256": "7f07f10c474e743f97014258144027eff04d5c7a4c074efea391795e4603475c",
+   "bytes": 1969153,
+   "tensor_sha256": "3127fb6fb0051dab876fd6b398a3867c54bf5417fec4670aa181ee52113e8727"
+  },
+  {
+   "role": "fp32",
+   "sample": "S103R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S103R04@30s.fp32.pt",
+   "sha256": "7f07f10c474e743f97014258144027eff04d5c7a4c074efea391795e4603475c",
+   "bytes": 1969153,
+   "tensor_sha256": "4ed336c4cf5e122c8d8a7dd76add180f314938ac451622d6cc17ae4a4f6c798c"
+  },
+  {
+   "role": "bf16",
+   "sample": "S103R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S103R04@30s.bf16.pt",
+   "sha256": "a03a0acc2bad949a6726f680fd059947f0564fedac5d23fc01d27d78cb53042c",
+   "bytes": 1969153,
+   "tensor_sha256": "f1350b1201888ae22aeb5761dec78599c066ee2e75a83209ec1c80c0c546f454"
+  },
+  {
+   "role": "bf16",
+   "sample": "S103R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S103R04@30s.bf16.pt",
+   "sha256": "a03a0acc2bad949a6726f680fd059947f0564fedac5d23fc01d27d78cb53042c",
+   "bytes": 1969153,
+   "tensor_sha256": "c60bd84449e6fe641a35fc12d76f314a8495cca2a4dad524d294c4f8d7ade9f1"
+  },
+  {
+   "role": "bf16",
+   "sample": "S103R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S103R04@30s.bf16.pt",
+   "sha256": "a03a0acc2bad949a6726f680fd059947f0564fedac5d23fc01d27d78cb53042c",
+   "bytes": 1969153,
+   "tensor_sha256": "4e2f34bc59af259f9dccdc368c3275d2de6026988f59152c4f95d71d247da5fd"
+  },
+  {
+   "role": "bf16",
+   "sample": "S103R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S103R04@30s.bf16.pt",
+   "sha256": "a03a0acc2bad949a6726f680fd059947f0564fedac5d23fc01d27d78cb53042c",
+   "bytes": 1969153,
+   "tensor_sha256": "7ac075af62ee44cd7ae45bd8824f6a717ed371af8e20508be26c221cd6044e04"
+  },
+  {
+   "role": "fp32",
+   "sample": "S104R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S104R04@30s.fp32.pt",
+   "sha256": "c1f41dcef4249afee77572a7858ebef8ff42ecdbb01cf1f2e8e59718c595b06e",
+   "bytes": 1969153,
+   "tensor_sha256": "f6da2f3ddf659911c40ec02181c92133c336f41a930d77957ded2f10f20a7a0b"
+  },
+  {
+   "role": "fp32",
+   "sample": "S104R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S104R04@30s.fp32.pt",
+   "sha256": "c1f41dcef4249afee77572a7858ebef8ff42ecdbb01cf1f2e8e59718c595b06e",
+   "bytes": 1969153,
+   "tensor_sha256": "17265b079247ad9cf2a867c8c14118b5be6da3b1464ba5b6ddf3d6a0dbfd68c4"
+  },
+  {
+   "role": "fp32",
+   "sample": "S104R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S104R04@30s.fp32.pt",
+   "sha256": "c1f41dcef4249afee77572a7858ebef8ff42ecdbb01cf1f2e8e59718c595b06e",
+   "bytes": 1969153,
+   "tensor_sha256": "fa6ef872d613defa8f49f105fffc8504e679cc7715612e36f934a6de92eb4efc"
+  },
+  {
+   "role": "fp32",
+   "sample": "S104R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S104R04@30s.fp32.pt",
+   "sha256": "c1f41dcef4249afee77572a7858ebef8ff42ecdbb01cf1f2e8e59718c595b06e",
+   "bytes": 1969153,
+   "tensor_sha256": "4698c65300d7b4ca412e7ad26c9cb385346977ed5a426bbd466e59da687c6a76"
+  },
+  {
+   "role": "bf16",
+   "sample": "S104R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S104R04@30s.bf16.pt",
+   "sha256": "3789f41c7d16c30389e8f4760ebf540b9b426218f00d2ea64606c70dd68654eb",
+   "bytes": 1969153,
+   "tensor_sha256": "83b56147c875613f8016e70b3916b6c7b268344f503256649c0c721887e81d27"
+  },
+  {
+   "role": "bf16",
+   "sample": "S104R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S104R04@30s.bf16.pt",
+   "sha256": "3789f41c7d16c30389e8f4760ebf540b9b426218f00d2ea64606c70dd68654eb",
+   "bytes": 1969153,
+   "tensor_sha256": "1ad8951e238b1ae28efd3e75f5fae20150c75058986fff03ad15fe505dcccbd9"
+  },
+  {
+   "role": "bf16",
+   "sample": "S104R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S104R04@30s.bf16.pt",
+   "sha256": "3789f41c7d16c30389e8f4760ebf540b9b426218f00d2ea64606c70dd68654eb",
+   "bytes": 1969153,
+   "tensor_sha256": "ac112d7f5923545641db6fdc15580ca6d9ab3da9fd1bd9a76f842c76efa7bdd3"
+  },
+  {
+   "role": "bf16",
+   "sample": "S104R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S104R04@30s.bf16.pt",
+   "sha256": "3789f41c7d16c30389e8f4760ebf540b9b426218f00d2ea64606c70dd68654eb",
+   "bytes": 1969153,
+   "tensor_sha256": "93c59e7bdefd36bcc22dc500efc8853d934acd1e767023e6bfff8e70fe7b0cfe"
+  },
+  {
+   "role": "fp32",
+   "sample": "S105R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S105R04@30s.fp32.pt",
+   "sha256": "d9e36c43278ae0b83d4b3e47300f6715b9809212f6bfc1dc2fdf7a1832849949",
+   "bytes": 1969153,
+   "tensor_sha256": "9d4548caf012a065a3b78d48209f7a050927181dbe1273b63f8856df2d2f5b63"
+  },
+  {
+   "role": "fp32",
+   "sample": "S105R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S105R04@30s.fp32.pt",
+   "sha256": "d9e36c43278ae0b83d4b3e47300f6715b9809212f6bfc1dc2fdf7a1832849949",
+   "bytes": 1969153,
+   "tensor_sha256": "d62270827e389b8508058fd157feb2066b8eba243d66dd5f710d2d4dc44a75c3"
+  },
+  {
+   "role": "fp32",
+   "sample": "S105R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S105R04@30s.fp32.pt",
+   "sha256": "d9e36c43278ae0b83d4b3e47300f6715b9809212f6bfc1dc2fdf7a1832849949",
+   "bytes": 1969153,
+   "tensor_sha256": "12a88c6ee4b761896ae5d99bc28d1f0c2aefd0b072aa713ed25481e91be9311c"
+  },
+  {
+   "role": "fp32",
+   "sample": "S105R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S105R04@30s.fp32.pt",
+   "sha256": "d9e36c43278ae0b83d4b3e47300f6715b9809212f6bfc1dc2fdf7a1832849949",
+   "bytes": 1969153,
+   "tensor_sha256": "35659835f55d00de3ccce4f0ddf3a81b14f39e2344e8da04038a94e2cc0d3858"
+  },
+  {
+   "role": "bf16",
+   "sample": "S105R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S105R04@30s.bf16.pt",
+   "sha256": "24b1daeb887bdfd7add12dfbf8a343dbfb5e5333739ea13ac243cca9166f55e1",
+   "bytes": 1969153,
+   "tensor_sha256": "0d4344e2e01e24669f1518cde6ca66edcb6a65f10c9769fce0c8e01e87ed7c1c"
+  },
+  {
+   "role": "bf16",
+   "sample": "S105R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S105R04@30s.bf16.pt",
+   "sha256": "24b1daeb887bdfd7add12dfbf8a343dbfb5e5333739ea13ac243cca9166f55e1",
+   "bytes": 1969153,
+   "tensor_sha256": "1b5d9077ea147b16d50c9123792ce77b9e6c328fbd26bcf4f6e24df0ba76fdf1"
+  },
+  {
+   "role": "bf16",
+   "sample": "S105R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S105R04@30s.bf16.pt",
+   "sha256": "24b1daeb887bdfd7add12dfbf8a343dbfb5e5333739ea13ac243cca9166f55e1",
+   "bytes": 1969153,
+   "tensor_sha256": "f43c868bfea7d61b6fabee65051f825b243594d430e71932ddd80ca983c5fd5a"
+  },
+  {
+   "role": "bf16",
+   "sample": "S105R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S105R04@30s.bf16.pt",
+   "sha256": "24b1daeb887bdfd7add12dfbf8a343dbfb5e5333739ea13ac243cca9166f55e1",
+   "bytes": 1969153,
+   "tensor_sha256": "7a11bce18d128da044f7e24de296b1f8dd45e8d1ec17dbeabfabdee7206d1958"
+  },
+  {
+   "role": "fp32",
+   "sample": "S106R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S106R04@30s.fp32.pt",
+   "sha256": "ee5ca26ca80ca0bb7de843cac0693d0c2c5ca2b9eeda04d40889a150edd83d81",
+   "bytes": 1969153,
+   "tensor_sha256": "1722fdf8d67ffa732a9999040060499e2eb7d5ea671d1d17dbbc7ff1ea184852"
+  },
+  {
+   "role": "fp32",
+   "sample": "S106R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S106R04@30s.fp32.pt",
+   "sha256": "ee5ca26ca80ca0bb7de843cac0693d0c2c5ca2b9eeda04d40889a150edd83d81",
+   "bytes": 1969153,
+   "tensor_sha256": "14f0a26c7e1f7d9d3fdd9240e08ab215e68b7876ee321ab456f346cce5251f2c"
+  },
+  {
+   "role": "fp32",
+   "sample": "S106R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S106R04@30s.fp32.pt",
+   "sha256": "ee5ca26ca80ca0bb7de843cac0693d0c2c5ca2b9eeda04d40889a150edd83d81",
+   "bytes": 1969153,
+   "tensor_sha256": "952332c5e595d3cc794f6f5fa3ce7ef7f38951e807cd90df1d03f6738de6ec00"
+  },
+  {
+   "role": "fp32",
+   "sample": "S106R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S106R04@30s.fp32.pt",
+   "sha256": "ee5ca26ca80ca0bb7de843cac0693d0c2c5ca2b9eeda04d40889a150edd83d81",
+   "bytes": 1969153,
+   "tensor_sha256": "0bb3b60e4bf959cd5130391ba620f8ac4c7a52589834a0171400cf9099a5f055"
+  },
+  {
+   "role": "bf16",
+   "sample": "S106R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S106R04@30s.bf16.pt",
+   "sha256": "c6790b2da5123917bfbdf2f443ab8b626d0ce66ab7e1b23659bac51edb4f8c2d",
+   "bytes": 1969153,
+   "tensor_sha256": "af78952e2809dd393248c645f3d06bc51aabf26acbc5cee41fa2df05167d93b5"
+  },
+  {
+   "role": "bf16",
+   "sample": "S106R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S106R04@30s.bf16.pt",
+   "sha256": "c6790b2da5123917bfbdf2f443ab8b626d0ce66ab7e1b23659bac51edb4f8c2d",
+   "bytes": 1969153,
+   "tensor_sha256": "c66379288d268d6bc7389f21ea9c3fb28b171c49ae75cbb242c0f46cb9c9c494"
+  },
+  {
+   "role": "bf16",
+   "sample": "S106R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S106R04@30s.bf16.pt",
+   "sha256": "c6790b2da5123917bfbdf2f443ab8b626d0ce66ab7e1b23659bac51edb4f8c2d",
+   "bytes": 1969153,
+   "tensor_sha256": "c825cf533e003e5983cc199e57dc665441305cb8ed31b471365d6509b2d73073"
+  },
+  {
+   "role": "bf16",
+   "sample": "S106R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S106R04@30s.bf16.pt",
+   "sha256": "c6790b2da5123917bfbdf2f443ab8b626d0ce66ab7e1b23659bac51edb4f8c2d",
+   "bytes": 1969153,
+   "tensor_sha256": "b8d788a069321f1cf92b544c7e852e6ac1eb0b04106c4b1e7f43eca3c4db8923"
+  },
+  {
+   "role": "fp32",
+   "sample": "S107R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S107R04@30s.fp32.pt",
+   "sha256": "4e47cab7ee8fca5a4a83ea2bb7fbaea8cda236363e3473607e1f05b99cbb78e1",
+   "bytes": 1969153,
+   "tensor_sha256": "e413299ba99ff9453ac4911efa23b37a52ecc528b93a48f751ef990883ce2263"
+  },
+  {
+   "role": "fp32",
+   "sample": "S107R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S107R04@30s.fp32.pt",
+   "sha256": "4e47cab7ee8fca5a4a83ea2bb7fbaea8cda236363e3473607e1f05b99cbb78e1",
+   "bytes": 1969153,
+   "tensor_sha256": "86d04d2187309b482927bedcdcbe451e98a9bbb400919a35f1ecffc821d2e6c9"
+  },
+  {
+   "role": "fp32",
+   "sample": "S107R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S107R04@30s.fp32.pt",
+   "sha256": "4e47cab7ee8fca5a4a83ea2bb7fbaea8cda236363e3473607e1f05b99cbb78e1",
+   "bytes": 1969153,
+   "tensor_sha256": "83ce5af291297e17ba6f08b64685969bc82faa4b578024b6704613edf123beec"
+  },
+  {
+   "role": "fp32",
+   "sample": "S107R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S107R04@30s.fp32.pt",
+   "sha256": "4e47cab7ee8fca5a4a83ea2bb7fbaea8cda236363e3473607e1f05b99cbb78e1",
+   "bytes": 1969153,
+   "tensor_sha256": "3437c304f9f7dbe8b180df94e0b3ad3ba78d0a0895d764b39db5240a6e4d7c76"
+  },
+  {
+   "role": "bf16",
+   "sample": "S107R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S107R04@30s.bf16.pt",
+   "sha256": "8610e8f09740201d02f5fe8a4ae2303bfeb6c79341c063d999afa6c833899f14",
+   "bytes": 1969153,
+   "tensor_sha256": "ac2052b5237b77e601425d5fb40c944a0b4ec5aa2f72227fa0d7d19ad71dcb53"
+  },
+  {
+   "role": "bf16",
+   "sample": "S107R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S107R04@30s.bf16.pt",
+   "sha256": "8610e8f09740201d02f5fe8a4ae2303bfeb6c79341c063d999afa6c833899f14",
+   "bytes": 1969153,
+   "tensor_sha256": "819368d453a192b3aa5438b475fc1ae31433ec9ea7a163d303ec5815bb4560f0"
+  },
+  {
+   "role": "bf16",
+   "sample": "S107R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S107R04@30s.bf16.pt",
+   "sha256": "8610e8f09740201d02f5fe8a4ae2303bfeb6c79341c063d999afa6c833899f14",
+   "bytes": 1969153,
+   "tensor_sha256": "b6a1bab85d220be1b74fae6ec5ea2f0cc68e4188ebc487d0813dd57424aea979"
+  },
+  {
+   "role": "bf16",
+   "sample": "S107R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S107R04@30s.bf16.pt",
+   "sha256": "8610e8f09740201d02f5fe8a4ae2303bfeb6c79341c063d999afa6c833899f14",
+   "bytes": 1969153,
+   "tensor_sha256": "c031c7223e5ac11be490af2a3bef0cbe853e84c7bea8118732b4ca0c7af8449b"
+  },
+  {
+   "role": "fp32",
+   "sample": "S108R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S108R04@30s.fp32.pt",
+   "sha256": "b09eff2b5b9ce64a73f7c72ff2f47da64dd731c963b8d7354b5304b0c9951c6b",
+   "bytes": 1969153,
+   "tensor_sha256": "7ff083582119759530a764d0fb3feaccea060a792b366b3c8a4c9f0e1ed1ecb2"
+  },
+  {
+   "role": "fp32",
+   "sample": "S108R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S108R04@30s.fp32.pt",
+   "sha256": "b09eff2b5b9ce64a73f7c72ff2f47da64dd731c963b8d7354b5304b0c9951c6b",
+   "bytes": 1969153,
+   "tensor_sha256": "f41a5529eac794b3ae6c89a9f90953e840f6fb6bbdaf3c066c4314ba680b2172"
+  },
+  {
+   "role": "fp32",
+   "sample": "S108R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S108R04@30s.fp32.pt",
+   "sha256": "b09eff2b5b9ce64a73f7c72ff2f47da64dd731c963b8d7354b5304b0c9951c6b",
+   "bytes": 1969153,
+   "tensor_sha256": "61376cc4a51b4c74916194b15f320c20025d9186a35e9324e00f87b5fac3055e"
+  },
+  {
+   "role": "fp32",
+   "sample": "S108R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S108R04@30s.fp32.pt",
+   "sha256": "b09eff2b5b9ce64a73f7c72ff2f47da64dd731c963b8d7354b5304b0c9951c6b",
+   "bytes": 1969153,
+   "tensor_sha256": "bbf575652e391b32fe9c9e40dc7fd598637df1040ddfd499577783c213fcfb23"
+  },
+  {
+   "role": "bf16",
+   "sample": "S108R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S108R04@30s.bf16.pt",
+   "sha256": "34f20f0b2a14adb35b310abce6b5d2c3b20ec83e9ed8767cc4cd4a6d39b879c9",
+   "bytes": 1969153,
+   "tensor_sha256": "da839639fb34615833f3e71b6ef1f18ffad1dd453296cbf080a1fea70b8fe646"
+  },
+  {
+   "role": "bf16",
+   "sample": "S108R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S108R04@30s.bf16.pt",
+   "sha256": "34f20f0b2a14adb35b310abce6b5d2c3b20ec83e9ed8767cc4cd4a6d39b879c9",
+   "bytes": 1969153,
+   "tensor_sha256": "eb0bf3db2d047c26c9d850165295d735f161966dd35bda1f672ee8259e4f2afe"
+  },
+  {
+   "role": "bf16",
+   "sample": "S108R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S108R04@30s.bf16.pt",
+   "sha256": "34f20f0b2a14adb35b310abce6b5d2c3b20ec83e9ed8767cc4cd4a6d39b879c9",
+   "bytes": 1969153,
+   "tensor_sha256": "91013d0da4723ce46e213393199a326a0b837fc8f63921d832039764fc674ca6"
+  },
+  {
+   "role": "bf16",
+   "sample": "S108R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S108R04@30s.bf16.pt",
+   "sha256": "34f20f0b2a14adb35b310abce6b5d2c3b20ec83e9ed8767cc4cd4a6d39b879c9",
+   "bytes": 1969153,
+   "tensor_sha256": "131a52e5a066d06d56d9707e6d299514dc3866ce636618b2d229e2b78f56eac8"
+  },
+  {
+   "role": "fp32",
+   "sample": "S109R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S109R04@30s.fp32.pt",
+   "sha256": "d0902463125d015da7deea1a942abc771dca557fb4f40c23321e63381105d5cd",
+   "bytes": 1969153,
+   "tensor_sha256": "bb816c4664e4e927fbd783fc5b4b7de19fb5f743f10a6c2a42b3f911446dca51"
+  },
+  {
+   "role": "fp32",
+   "sample": "S109R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S109R04@30s.fp32.pt",
+   "sha256": "d0902463125d015da7deea1a942abc771dca557fb4f40c23321e63381105d5cd",
+   "bytes": 1969153,
+   "tensor_sha256": "31b6ec2a0c4ce7d3554ee9dd0dbc9ac48829d5a3f85eee15a7dcffceb82c3f8f"
+  },
+  {
+   "role": "fp32",
+   "sample": "S109R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S109R04@30s.fp32.pt",
+   "sha256": "d0902463125d015da7deea1a942abc771dca557fb4f40c23321e63381105d5cd",
+   "bytes": 1969153,
+   "tensor_sha256": "f64d0e2c1f23d07d3db11e2757f19b20328bccc1688b6bc070204b4a33f58392"
+  },
+  {
+   "role": "fp32",
+   "sample": "S109R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S109R04@30s.fp32.pt",
+   "sha256": "d0902463125d015da7deea1a942abc771dca557fb4f40c23321e63381105d5cd",
+   "bytes": 1969153,
+   "tensor_sha256": "c4c2381135b7e235b330df4da2625d9907418b9efa71078431d332276df2e6f5"
+  },
+  {
+   "role": "bf16",
+   "sample": "S109R04@30s",
+   "split": "latent",
+   "status": "ok",
+   "path": "S109R04@30s.bf16.pt",
+   "sha256": "b1abfb96b41bde1e98e7be0907a95dec2d36d64c04a637725c667c0d5cadd7c8",
+   "bytes": 1969153,
+   "tensor_sha256": "61a9d3a18e565160e8c64c95cc7df469d9eac352379febc7447ef5ccd16f71fd"
+  },
+  {
+   "role": "bf16",
+   "sample": "S109R04@30s",
+   "split": "v_t1",
+   "status": "ok",
+   "path": "S109R04@30s.bf16.pt",
+   "sha256": "b1abfb96b41bde1e98e7be0907a95dec2d36d64c04a637725c667c0d5cadd7c8",
+   "bytes": 1969153,
+   "tensor_sha256": "fda8d8d51677da47e506d4bd3daab0fa94d8e0d143b6c8e1f0b57c2127060c19"
+  },
+  {
+   "role": "bf16",
+   "sample": "S109R04@30s",
+   "split": "v_t05",
+   "status": "ok",
+   "path": "S109R04@30s.bf16.pt",
+   "sha256": "b1abfb96b41bde1e98e7be0907a95dec2d36d64c04a637725c667c0d5cadd7c8",
+   "bytes": 1969153,
+   "tensor_sha256": "5a1f5de1cbdc1cb096eb9b98c2e999be7f81ce201ac4aec9d7f53c86e197d528"
+  },
+  {
+   "role": "bf16",
+   "sample": "S109R04@30s",
+   "split": "sample50",
+   "status": "ok",
+   "path": "S109R04@30s.bf16.pt",
+   "sha256": "b1abfb96b41bde1e98e7be0907a95dec2d36d64c04a637725c667c0d5cadd7c8",
+   "bytes": 1969153,
+   "tensor_sha256": "1dedadc6c8808d280dd0c3be5a57fe69438525f65842464719e0f6e16fe51df9"
+  }
+ ],
+ "times": {
+  "S001R04@30s": {
+   "fp32_s": 124.7,
+   "bf16_s": 342.7
+  },
+  "S002R04@30s": {
+   "fp32_s": 125.0,
+   "bf16_s": 456.9
+  },
+  "S003R04@30s": {
+   "fp32_s": 139.7,
+   "bf16_s": 357.5
+  },
+  "S004R04@30s": {
+   "fp32_s": 122.1,
+   "bf16_s": 337.1
+  },
+  "S102R04@30s": {
+   "fp32_s": 122.0,
+   "bf16_s": 337.0
+  },
+  "S103R04@30s": {
+   "fp32_s": 125.0,
+   "bf16_s": 450.9
+  },
+  "S104R04@30s": {
+   "fp32_s": 143.9,
+   "bf16_s": 360.7
+  },
+  "S105R04@30s": {
+   "fp32_s": 122.1,
+   "bf16_s": 337.9
+  },
+  "S106R04@30s": {
+   "fp32_s": 122.1,
+   "bf16_s": 337.8
+  },
+  "S107R04@30s": {
+   "fp32_s": 122.3,
+   "bf16_s": 338.1
+  },
+  "S108R04@30s": {
+   "fp32_s": 121.9,
+   "bf16_s": 387.5
+  },
+  "S109R04@30s": {
+   "fp32_s": 172.3,
+   "bf16_s": 410.0
+  }
+ },
+ "layout": "template",
+ "elc_sha256": "9936aa407862cc85f060e9f0c741f01cfbbd7e9ff5c75541a0622d1cb0b4d97e",
+ "positions_sha256": "1ec00d5c677bce1071003782d7d5234daa03c3a8ea7c2bc10387cb7808e52ffb"
+}

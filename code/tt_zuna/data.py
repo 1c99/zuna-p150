@@ -13,13 +13,22 @@ installed there on 2026-12-25; this code does not use it):
 - Resampling is scipy's FFT resampling of the whole run (MNE's default method is also FFT-based); the high-pass is a
   scipy FIR with MNE's default design for l_freq = 0.5 Hz (Hamming window, 0.5 Hz transition band, cutoff 0.25 Hz,
   length 3.3 / 0.5 s), applied once with its delay removed.
-- Electrode positions come from `montage_1010`, an idealised spherical 10-10 layout (BESA-style: Cz on top, the
-  Fpz-T7-Oz-T8 ring on the equator, radius 0.095 m, MNE's default head radius), not from MNE's standard_1005
-  template head. The model is position-conditioned, so this changes its input; it does not change any device-vs-CPU
-  comparison (both see the same tensors).
+- Electrode positions come from one of two layouts (`LAYOUTS`). The default, "template", is MNE's standard_1020 in the
+  head frame, the positions Zyphra's code gives a recording without any: MNE's colin27_1020.elc (downloaded once, or
+  given with --elc) divided by 1000 and moved by one fixed rotation and shift, `HEAD_TRANSFORM`, with numpy only.
+  "idealised" is `montage_1010`, a spherical 10-10 layout (BESA-style: Cz on top, the Fpz-T7-Oz-T8 ring on the
+  equator, radius 0.095 m, MNE's default head radius), the input of the v0.1.0 record and the frozen gate. The model is
+  position-conditioned, so the layout changes its input; it does not change any device-vs-CPU comparison (both see the
+  same tensors).
 """
 
 from __future__ import annotations
+
+import hashlib
+import os
+import tempfile
+import urllib.request
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -136,6 +145,115 @@ def position_1010(name: str) -> np.ndarray:
 
 def montage_1010(names: list[str]) -> np.ndarray:
     return np.stack([position_1010(n) for n in names]).astype(np.float32)
+
+
+# ---- template layout (MNE standard_1020, head frame) ------------------------------------------------------------------------
+ELC_URL = ("https://raw.githubusercontent.com/mne-tools/mne-python/bf67729b805865b5bb0f2f97621e416278efd1b2/"
+           "mne/channels/data/montages/colin27_1020.elc")  # tag v1.13.2; MNE-Python is BSD-3-Clause
+ELC_SHA256 = "9936aa407862cc85f060e9f0c741f01cfbbd7e9ff5c75541a0622d1cb0b4d97e"
+ELC_DIR = Path.home() / "data/zuna-p150/mne"
+# Way (b) of code/scripts/head_transform.py (record v020/head_transform.json): MNE 1.13.2's head frame from the three
+# fsaverage points of fsaverage-fiducials.fif, kept in float32 as MNE reads them. It reproduces the 64 recorded
+# positions bit for bit in float32.
+HEAD_TRANSFORM = np.array([
+    [0.9999936819076538, 0.003551873844116926, 0.00020204810425639153, -0.0017627249525299085],
+    [-0.003557568648830056, 0.9983891248703003, 0.0566258579492569, 0.03109435042779479],
+    [-5.947367753833532e-07, -0.05662621930241585, 0.9983954429626465, 0.039597249076132754],
+])
+# The spline's centre for the template: the sphere origin MNE's fit_sphere_to_headshape gave for this montage (the
+# layout-check record, packaging/evidence, layout.origin_m). The port does not repeat that iterative fit.
+ORIGIN_M = np.array([-0.0007834481371181373, 0.015072014135837317, 0.044550073491097714])
+
+
+class ElcError(Exception):
+    """colin27_1020.elc is missing, could not be downloaded, or is not the pinned file."""
+
+
+def _checked(raw: bytes, path) -> bytes:
+    got = hashlib.sha256(raw).hexdigest()
+    if got != ELC_SHA256:
+        raise ElcError(f"{path}: sha256 {got}, expected {ELC_SHA256}")
+    return raw
+
+
+def elc_bytes(elc=None) -> bytes:
+    """The bytes of colin27_1020.elc with the pinned sha256. With `elc` the local copy is read and nothing is downloaded.
+    Without it the file is ELC_DIR/colin27_1020.elc, downloaded once and never overwritten."""
+    path = Path(elc) if elc is not None else ELC_DIR / "colin27_1020.elc"
+    if path.exists():
+        return _checked(path.read_bytes(), path)
+    if elc is not None:
+        raise ElcError(f"{path}: no such file")
+    try:
+        with urllib.request.urlopen(ELC_URL, timeout=60) as r:
+            raw = r.read()
+    except OSError as e:
+        raise ElcError(f"cannot download {ELC_URL} (sha256 {ELC_SHA256}): {e}; give a local copy with --elc") from e
+    _checked(raw, ELC_URL)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=path.name, suffix=".partial", delete=False) as f:
+        f.write(raw)
+    os.chmod(f.name, 0o644)
+    os.replace(f.name, path)
+    return raw
+
+
+def parse_elc(text: str) -> dict[str, np.ndarray]:
+    """Label (upper case) -> position in the file's unit (mm) of an ASA .elc file."""
+    lines = text.splitlines()
+    a, b = lines.index("Positions"), lines.index("Labels")
+    pos = [[float(v) for v in line.split()] for line in lines[a + 1:b]]
+    labels = [line.strip().upper() for line in lines[b + 1:] if line.strip()]
+    if len(labels) != len(pos) or len(set(labels)) != len(labels):
+        raise ElcError(f"colin27_1020.elc: {len(pos)} positions, {len(labels)} labels, {len(set(labels))} distinct")
+    return {k: np.array(v, dtype=np.float64) for k, v in zip(labels, pos)}
+
+
+def template_positions(names, elc=None, transform=None) -> np.ndarray:
+    """[C, 3] float32 m in MNE's head frame, matched by name without regard to case. Element-wise float64 arithmetic
+    (no BLAS), then one cast. `transform` (3x4) is for head_transform.py; the default is HEAD_TRANSFORM."""
+    table = parse_elc(elc_bytes(elc).decode("latin-1"))
+    missing = [n for n in names if n.upper() not in table]
+    if missing:
+        raise KeyError(f"no template position for {missing[0]!r}; use layout=\"idealised\"")
+    p = np.stack([table[n.upper()] for n in names]) / 1000.0
+    m = np.asarray(HEAD_TRANSFORM if transform is None else transform, dtype=np.float64)
+    x, y, z = p[:, 0], p[:, 1], p[:, 2]
+    return np.stack([m[i, 0] * x + m[i, 1] * y + m[i, 2] * z + m[i, 3] for i in range(3)], axis=1).astype(np.float32)
+
+
+def positions_sha256(pos: np.ndarray) -> str:
+    """sha256 of the rows of `pos` as little-endian float32, in the order given (a window's EDF channel order)."""
+    return hashlib.sha256(np.ascontiguousarray(pos, dtype="<f4").tobytes()).hexdigest()
+
+
+# ---- layouts ------------------------------------------------------------------------------------------------------------
+def _template(names, elc):
+    pos = template_positions(names, elc)
+    return pos, pos - ORIGIN_M  # float32 - float64 = float64, as layout_check.py computed the spline input
+
+
+def _idealised(names, elc):
+    pos = montage_1010(names)
+    return pos, pos
+
+
+LAYOUTS = {"template": _template, "idealised": _idealised}  # (names, elc) -> (pos, spline_pos)
+DEFAULT_LAYOUT = "template"
+LAYOUT_HELP = ("electrode positions. template (default) is MNE's standard_1020 in the head frame, the positions Zyphra's "
+               "code gives a recording without any. It reads MNE's colin27_1020.elc, downloaded once, or the copy given "
+               "with --elc. idealised is the v0.1.0 sphere, the input of the frozen gate.")
+
+
+def layout_dir(folder, layout: str) -> Path:
+    """Where the development cache of `layout` lives: `folder` for idealised, as v0.1.0 wrote it, else a subfolder, so
+    one layout's tensors are never read or overwritten as another's."""
+    return Path(folder) if layout == "idealised" else Path(folder) / layout
+
+
+def add_layout_args(ap) -> None:
+    ap.add_argument("--layout", choices=sorted(LAYOUTS), default=DEFAULT_LAYOUT, help=LAYOUT_HELP)
+    ap.add_argument("--elc", help="local copy of colin27_1020.elc (the template layout; nothing is downloaded)")
 
 
 def discretize(pos: np.ndarray) -> np.ndarray:

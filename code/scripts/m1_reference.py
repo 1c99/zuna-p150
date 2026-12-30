@@ -2,7 +2,7 @@
 
 Per window: the 50-step sample with 16 channels dropped; NMSE of the dropped channels against the recording for ZUNA
 and for the spherical spline of the 48 kept channels; NMSE of the kept channels (ZUNA re-generates them too). Saves
-the fp32 outputs (gate.cpu_outputs) to eval/cache/dev/ for the M2 stage checks."""
+the fp32 outputs (gate.cpu_outputs) to eval/cache/dev/ (idealised) or eval/cache/dev/template/ for the M2 stage checks."""
 import argparse
 import json
 import os
@@ -22,6 +22,7 @@ ap.add_argument("--config", default=os.path.expanduser("~/data/zuna-p150/raw/zun
 ap.add_argument("--subjects", type=int, nargs="+", default=list(samples.DEV_SUBJECTS))
 ap.add_argument("--out", required=True)
 ap.add_argument("--cache", default="eval/cache/dev")
+data.add_layout_args(ap)
 a = ap.parse_args()
 if set(a.subjects) & set(samples.GATE_SUBJECTS):
     raise SystemExit("gate subjects are not development inputs")
@@ -29,18 +30,19 @@ torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "8")))
 commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
 dirty = bool(subprocess.check_output(["git", "status", "--porcelain", "code"], text=True).strip())
 model = load(a.weights, a.config, torch.float32)
-Path(a.cache).mkdir(parents=True, exist_ok=True)
+cache = data.layout_dir(a.cache, a.layout)
+cache.mkdir(parents=True, exist_ok=True)
 res = {"date": time.strftime("%Y-%m-%d %H:%M:%S"), "commit": commit, "code_dirty": dirty,
        "capability": torch.backends.cpu.get_cpu_capability(), "threads": torch.get_num_threads(), "windows": []}
 for s in a.subjects:
-    w = samples.window(s)
+    w = samples.window(s, layout=a.layout, elc=a.elc)
     t0 = time.time()
     out = gate.cpu_outputs(model, w)
     sec = time.time() - t0
-    torch.save({k: v.clone() for k, v in out.items()}, Path(a.cache) / f"{w.key}.fp32.pt")
+    torch.save({k: v.clone() for k, v in out.items()}, cache / f"{w.key}.fp32.pt")
     rec = data.untokenize(out["sample50"][0], 64)
     drop, keep = w.drop, [i for i in range(64) if i not in w.drop]
-    spl = spline.interpolate(w.signal, w.pos, drop)
+    spl = spline.interpolate(w.signal, w.spline_pos, drop)
     row = {"window": w.key, "drop": drop, "seconds": round(sec, 1),
            "nmse_zuna_dropped": samples.nmse(w.signal[drop], rec[drop]),
            "nmse_spline_dropped": samples.nmse(w.signal[drop], spl[drop]),

@@ -1,8 +1,8 @@
 """M3 device run: the outputs of docs/GATES.md section 4 for every gate window on the p150a, plus device timing.
 
 Needs the fp32 references (code/scripts/m3_refs.py): the velocity probes are conditioned on the fp32 latents.
-Writes eval/cache/gate/<window>.device.pt and a JSON log of times. The sample runs as the traced sampler
-(tt/trace.py, mode "step"), the port's default path."""
+Writes eval/cache/gate/<window>.device.pt (through a temporary file) and a JSON log of times. The sample runs as the
+traced sampler (tt/trace.py, mode "step"), the port's default path."""
 import argparse
 import json
 import os
@@ -12,7 +12,7 @@ from pathlib import Path
 
 import torch
 
-from tt_zuna import gate, samples
+from tt_zuna import data, files, gate, refcheck, samples
 from tt_zuna._vendor.tt_med_common.device import open_p150
 from tt_zuna.reference import load
 
@@ -25,11 +25,22 @@ ap.add_argument("--subjects", type=int, nargs="+", default=list(samples.GATE_SUB
 ap.add_argument("--timing-repeats", type=int, default=5)
 ap.add_argument("--out", required=True)
 ap.add_argument("--trace-region", type=int, default=64 << 20)
+data.add_layout_args(ap)
 a = ap.parse_args()
 commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
 dirty = bool(subprocess.check_output(["git", "status", "--porcelain", "code"], text=True).strip())
-model = load(a.weights, a.config, torch.float32)
 root = Path(a.root)
+# Everything that can refuse the run comes before the model and the device: SystemExit, so no traceback.
+try:
+    wins = [samples.window(s, layout=a.layout, elc=a.elc) for s in a.subjects]
+except data.ElcError as e:
+    raise SystemExit(f"STOP: {e}")
+doc, problems = refcheck.load(root)
+if doc is not None:
+    problems = refcheck.check_windows(doc, root, wins, a.layout, True)
+if problems:
+    raise SystemExit("STOP: references: " + "; ".join(problems))
+model = load(a.weights, a.config, torch.float32)
 log = {"date": time.strftime("%Y-%m-%d %H:%M:%S"), "commit": commit, "code_dirty": dirty, "profile": a.profile,
        "windows": {}, "timing": {}}
 
@@ -41,8 +52,7 @@ with open_p150(trace_region_size=a.trace_region) as device:
 
     tt = TtZuna(device, model, a.profile)
     sampler = None
-    for s in a.subjects:
-        w = samples.window(s)
+    for w in wins:
         ref = torch.load(root / f"{w.key}.fp32.pt")
         out = {}
         t0 = time.time()
@@ -65,7 +75,7 @@ with open_p150(trace_region_size=a.trace_region) as device:
         sample_s = time.time() - t0
         for k, v in kept.items():
             out[f"z{k}"] = v[None]
-        torch.save(out, root / f"{w.key}.device.pt")
+        files.save_atomic(out, root / f"{w.key}.device.pt")
         log["windows"][w.key] = {"encoder_eager_s": round(enc_s, 3), "sample_traced_with_readbacks_s": round(sample_s, 3),
                                  "trace_capture_s": round(sampler.capture_s, 2)}
         print(w.key, json.dumps(log["windows"][w.key]), flush=True)

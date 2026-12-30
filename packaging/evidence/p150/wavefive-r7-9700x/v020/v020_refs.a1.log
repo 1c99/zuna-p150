@@ -1,0 +1,38 @@
+{"label": "wavefive-r7-9700x", "cpu": "AMD Ryzen 7 9700X 8-Core Processor", "os": "Linux 7.0.0-44-generic", "python": "3.12.12", "torch": "2.11.0+cpu", "numpy": "1.26.4", "aten_cpu_capability": "AVX2", "torch_threads": 8, "interop_threads": 16, "mkl": true, "mkldnn": true, "env": {"ATEN_CPU_CAPABILITY": "avx2", "MKL_CBWR": "AVX2,STRICT", "ONEDNN_MAX_CPU_ISA": "AVX2", "OMP_NUM_THREADS": "8", "MKL_NUM_THREADS": "8"}, "deviations": []}
+14:59:12 S001R04@30s {"fp32_s": 124.7, "bf16_s": 342.7}
+15:08:54 S002R04@30s {"fp32_s": 125.0, "bf16_s": 456.9}
+15:17:11 S003R04@30s {"fp32_s": 139.7, "bf16_s": 357.5}
+15:24:51 S004R04@30s {"fp32_s": 122.1, "bf16_s": 337.1}
+15:32:30 S102R04@30s {"fp32_s": 122.0, "bf16_s": 337.0}
+15:42:06 S103R04@30s {"fp32_s": 125.0, "bf16_s": 450.9}
+15:50:30 S104R04@30s {"fp32_s": 143.9, "bf16_s": 360.7}
+15:58:10 S105R04@30s {"fp32_s": 122.1, "bf16_s": 337.9}
+16:05:50 S106R04@30s {"fp32_s": 122.1, "bf16_s": 337.8}
+16:13:31 S107R04@30s {"fp32_s": 122.3, "bf16_s": 338.1}
+16:22:00 S108R04@30s {"fp32_s": 121.9, "bf16_s": 387.5}
+16:31:42 S109R04@30s {"fp32_s": 172.3, "bf16_s": 410.0}
+manifest entries 96 problems []
+	Command being timed: "timeout -k 60 36000 python code/scripts/m3_refs.py --weights ~/data/zuna-p150/raw/zuna11/model-00001-of-00001.safetensors --config ~/data/zuna-p150/raw/zuna11/config.json --layout template --elc ~/jobs/zuna-mne/venv/lib/python3.12/site-packages/mne/channels/data/montages/colin27_1020.elc --subjects 1 2 3 4 102 103 104 105 106 107 108 109 --root eval/cache/v020"
+	User time (seconds): 46207.50
+	System time (seconds): 247.94
+	Percent of CPU this job got: 771%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:40:21
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4802688
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 14
+	Minor (reclaiming a frame) page faults: 159987813
+	Voluntary context switches: 249843
+	Involuntary context switches: 178138
+	Swaps: 0
+	File system inputs: 1304
+	File system outputs: 92728
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+RC=0 2026-12-28 16:31:43 KST

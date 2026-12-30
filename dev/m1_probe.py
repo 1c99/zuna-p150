@@ -23,7 +23,7 @@ a = ap.parse_args()
 assert a.subject in samples.DEV_SUBJECTS
 W = os.path.expanduser("~/data/zuna-p150/raw/zuna11/")
 model = load(W + "model-00001-of-00001.safetensors", W + "config.json")
-w = samples.window(a.subject)
+w = samples.window(a.subject, layout="idealised")
 pos = w.pos / data.HEAD_RADIUS * a.radius + np.array([0, 0, a.zshift], dtype=np.float32)
 if a.layout == "upstream":
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

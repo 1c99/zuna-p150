@@ -1,6 +1,10 @@
 """Host tests of the input pipeline: EDF reading, montage, discretisation, token order, spline baseline."""
 
 
+import hashlib
+import json
+from pathlib import Path
+
 import numpy as np
 import pytest
 import torch
@@ -113,3 +117,77 @@ def test_spline_exact_on_constant_and_smooth(drop):
     smooth = (pos[:, :1] / data.HEAD_RADIUS) * np.ones((1, 4))  # x coordinate: a first-order spherical harmonic
     out = spline.interpolate(smooth, pos, drop)
     assert np.abs(out[drop] - smooth[drop]).max() < 0.05
+
+
+# ---- the template layout ----------------------------------------------------------------------------------------------------
+# A synthetic .elc (not MNE's file): two electrodes and the three fiducial labels.
+ELC = ("# ASA electrode file\nReferenceLabel\tavg\nUnitPosition\tmm\nNumberPositions=\t3\nPositions\n"
+       "-86.0 -20.0 -48.0\n10.0 20.0 30.0\n-5.0 0.0 100.0\nLabels\nLPA\nFc5\nCz\n")
+SHA = hashlib.sha256(ELC.encode()).hexdigest()
+
+
+@pytest.fixture
+def elc(tmp_path, monkeypatch):
+    """The data folder is tmp_path/mne, the URL a file, the pinned hash that of the synthetic file."""
+    src = tmp_path / "src.elc"
+    src.write_text(ELC)
+    monkeypatch.setattr(data, "ELC_DIR", tmp_path / "mne")
+    monkeypatch.setattr(data, "ELC_URL", src.as_uri())
+    monkeypatch.setattr(data, "ELC_SHA256", SHA)
+    return src
+
+
+def test_default_layout_and_idealised_reads_no_file(monkeypatch):
+    monkeypatch.setattr(data, "elc_bytes", lambda *a: pytest.fail("idealised read a file"))
+    assert data.DEFAULT_LAYOUT == "template" and set(data.LAYOUTS) == {"template", "idealised"}
+    pos, spline_pos = data.LAYOUTS["idealised"](NAMES, None)
+    assert np.array_equal(pos, data.montage_1010(NAMES)) and spline_pos is pos
+
+
+def test_template_positions_and_spline_input(elc):
+    m = np.array([[1.0, 0, 0, 0.1], [0, 0, -1.0, 0.2], [0, 1.0, 0, 0.3]])
+    pos = data.template_positions(["CZ", "fc5"], transform=m)
+    assert pos.dtype == np.float32
+    assert np.array_equal(pos, np.array([[-0.005 + 0.1, -0.1 + 0.2, 0.3], [0.01 + 0.1, -0.03 + 0.2, 0.02 + 0.3]],
+                                        dtype=np.float32))
+    p, spline_pos = data.LAYOUTS["template"](["CZ"], None)
+    assert spline_pos.dtype == np.float64 and np.array_equal(spline_pos, p - data.ORIGIN_M)
+    with pytest.raises(KeyError, match="layout=.idealised."):
+        data.template_positions(["ZZ9"])
+
+
+def test_the_shipped_transform_is_a_rotation_and_shift():
+    r = data.HEAD_TRANSFORM[:, :3]
+    assert data.HEAD_TRANSFORM.shape == (3, 4) and np.allclose(r @ r.T, np.eye(3), atol=1e-6)
+    assert np.linalg.det(r) == pytest.approx(1.0, abs=1e-6)
+    rec = json.loads((Path(__file__).resolve().parents[3] / "v020/head_transform.json").read_text())
+    assert rec["shipped"] == "b_built"
+    assert np.array_equal(data.HEAD_TRANSFORM, np.array(rec["ways"]["b_built"]["transform"], dtype=np.float64))
+
+
+def test_elc_is_downloaded_once_and_checked(elc, monkeypatch):
+    assert data.elc_bytes() == ELC.encode()
+    path = data.ELC_DIR / "colin27_1020.elc"
+    assert path.read_bytes() == ELC.encode() and [p.name for p in data.ELC_DIR.iterdir()] == [path.name]
+    monkeypatch.setattr(data, "ELC_URL", "file:///nowhere")  # a second call reads the file and fetches nothing
+    assert data.elc_bytes() == ELC.encode()
+
+
+def test_elc_refuses_wrong_bytes(elc, monkeypatch):
+    elc.write_text("something else")
+    with pytest.raises(data.ElcError, match="sha256"):
+        data.elc_bytes()
+    assert not (data.ELC_DIR / "colin27_1020.elc").exists()
+    data.ELC_DIR.mkdir()
+    (data.ELC_DIR / "colin27_1020.elc").write_text("mine")
+    with pytest.raises(data.ElcError, match="sha256"):
+        data.elc_bytes()
+    assert (data.ELC_DIR / "colin27_1020.elc").read_text() == "mine"
+
+
+def test_elc_given_is_never_downloaded(elc, tmp_path, monkeypatch):
+    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **kw: pytest.fail("downloaded"))
+    assert data.elc_bytes(elc) == ELC.encode()
+    with pytest.raises(data.ElcError, match="no such file"):
+        data.elc_bytes(tmp_path / "none.elc")
+    assert not data.ELC_DIR.exists()

@@ -4,7 +4,7 @@ The accuracy check passed: 8 of 8 rows, the card against fp32 on a CPU.\
 It needed an fp32 attention path in the decoder layers with large query and key norm gains.\
 The quality result of the first ZUNA's paper was not reproduced, on the CPU or on the card ([M1.md](M1.md)).
 
-What we did and why, as of v0.1.0. Times are medians of repeated 50-step runs on one p150a in the test PC, shared
+What we did and why, as of v0.1.0, with the note on 0.2.0 under Next. Times are medians of repeated 50-step runs on one p150a in the test PC, shared
 with other jobs. Research use only, not a medical device.
 
 ## What runs where
@@ -80,4 +80,5 @@ with the profile that shipped ([stages](../packaging/evidence/p150/wavefive-r7-9
 
 ## Next
 
-The p150a has not been run with the positions of MNE's `standard_1020` template; only the fp32 CPU reference has ([M1.md](M1.md)).
+Version 0.2.0 makes MNE's `standard_1020` template the default and ran it on the p150a in a fresh check on windows seen before
+([M3.md](M3.md#fresh-check-of-version-020-template-layout)). Held-out windows that no run has seen are still not run.

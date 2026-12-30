@@ -10,6 +10,8 @@ Those records are [`m1/m1_reference.json`](m1/m1_reference.json), [`m1/m1_refere
 [`docs/GATES.md`](../../../../docs/GATES.md) also holds CPU times: a cost estimate made before the gate, with random input.
 The record of the layout check of 2026-12-28,
 [`m1/layout_check.json`](m1/layout_check.json), is not a reference run; it holds the CPU time of each window.
+The v0.2.0 fresh check added [`v020/v020_refs.a1.log`](v020/v020_refs.a1.log) and
+[`v020/reference_manifest.v2.json`](v020/reference_manifest.v2.json), which hold CPU times of its references.
 None of these holds a computed speed ratio.
 
 ## Files not in this repository

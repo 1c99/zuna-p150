@@ -12,7 +12,7 @@ An unofficial port, not affiliated with or endorsed by Tenstorrent, Zyphra or Ph
 [![tt-metal 18b718f8](https://img.shields.io/badge/tt--metal-18b718f8-6f42c1)](https://github.com/tenstorrent/tt-metal/tree/18b718f8cc9c9f15ecec754e28489d1dc915dd81)
 [![Status: Runs on p150a](https://img.shields.io/badge/status-Runs%20on%20p150a-green)](#results-on-tenstorrent-p150a)
 
-**Accuracy check v2 (the p150a against fp32 on a CPU, limit fixed before the run): PASS, 8 of 8 rows, `accurate`.** It does not say the reconstructed EEG is good ([Validation](#validation)).
+**Accuracy check v2 (the p150a against fp32 on a CPU, limit fixed before the run): PASS, 8 of 8 rows, `accurate`.** It does not say the reconstructed EEG is good. The fresh check of version 0.2.0, with the template electrode positions, also passed 8 of 8 rows ([Validation](#validation)).
 
 ## Paper claim not reproduced
 
@@ -39,7 +39,7 @@ The first result, with this port's idealised spherical layout, stays on record. 
 | the same 8 windows, p150a | 1.00 | 0.42 |
 
 - The layout made most of the difference for ZUNA: its held-out mean fell from 1.01 to 0.46 with the template, while the spline's stayed at 0.42.
-- The template is an average head, not the subjects' digitised electrodes. The p150a was not run with it.
+- The template is an average head, not the subjects' digitised electrodes. The table of this layout check is fp32 on a CPU. The p150a ran the template later, in the fresh check of version 0.2.0 ([Validation](#validation)).
 - Zyphra's own pipeline was not run, so this is not a verdict on the paper.
 
 Evidence: [docs/M1.md](docs/M1.md), [`m1/`](packaging/evidence/p150/wavefive-r7-9700x/m1/), [`m3/m3_gate.json`](packaging/evidence/p150/wavefive-r7-9700x/m3/m3_gate.json).
@@ -47,6 +47,7 @@ Evidence: [docs/M1.md](docs/M1.md), [`m1/`](packaging/evidence/p150/wavefive-r7-
 ## What it does
 
 - Takes 5 s of 64-channel scalp EEG with some channels missing, plus each electrode's position.
+- Puts the electrodes by default on MNE's `standard_1020` template in the head frame, the positions Zyphra's code gives a recording without any. The first use downloads one 2,896-byte file, `colin27_1020.elc`, from MNE-Python's GitHub at a pinned commit and checks its sha256; `--elc PATH` takes a local copy instead. The port divides the file's values by 1000 and applies one fixed rotation and shift, MNE's own head transform computed from three fsaverage points ([`v020/head_transform.json`](v020/head_transform.json)); all 64 positions equal the ones MNE gave, in float32. `--layout idealised` gives the sphere of version 0.1.0. `reproduce.sh` uses it, reproduces the v0.1.0 record and needs no such file.
 - Generates every channel again, the missing ones included, with ZUNA1.1's 50-step sampler.
 - Runs the encoder and the sampler in TTNN on the p150a, or the same model in fp32 or bf16 PyTorch on a CPU.
 - Has one precision profile, `accurate`: bf16 weights, fp32 norms and residual stream, and fp32 attention in the decoder layers that need it.
@@ -95,11 +96,13 @@ The check ran on 8 windows of 8 subjects (102-109) that development did not use.
 
 The rows pool all 8 windows. Single windows differ: on one (S109) the card's sample is further from fp32 than bf16 CPU's (NRMSE 0.040 against 0.008), and on another (S105) both are far off (0.111 and 0.167). Every row: [docs/M3.md](docs/M3.md) and [`m3/m3_gate.json`](packaging/evidence/p150/wavefive-r7-9700x/m3/m3_gate.json).
 
+**Fresh check of version 0.2.0, template layout: PASS, 8 of 8 rows** (2026-12-28, same rule, fixed before its runs: [docs/PREREG_V020_DEVICE.md](docs/PREREG_V020_DEVICE.md)). It is not a held-out gate: all 12 windows (4 development, 8 held-out) had been seen before. Dropped-channel NMSE, mean of the 12: p150a 0.437, fp32 CPU 0.436, spline 0.392; the p150a is worse than the spline on 10 of the 12. Details: [docs/M3.md](docs/M3.md#fresh-check-of-version-020-template-layout).
+
 ## Limitations
 
-- **Do not use the reconstructed channels.** With the template layout ZUNA was worse than spherical-spline interpolation on 10 of the 12 windows scored here. With the idealised layout of the accuracy check and the p150a run it was worse on all 12, and worse than predicting zero on 5 of the 8 held-out ones.
+- **Do not use the reconstructed channels.** With the template layout ZUNA was worse than spherical-spline interpolation on 10 of the 12 windows scored here. With the idealised layout of the v0.1.0 accuracy check and p150a run it was worse on all 12, and worse than predicting zero on 5 of the 8 held-out ones.
 - Why ZUNA stays behind the spline with the template is not known. The EDF reader and the filtering are this port's own code, not MNE's; the filter follows MNE's default design. The fp32 reference was not compared output for output with Zyphra's code. The 7-term spline (adapted from MNE-Python, BSD-3-Clause, see [NOTICE](NOTICE)) and MNE's 50-term default gave nearly equal means.
-- The template positions were run in fp32 on a CPU only. The device scripts and `reproduce.sh` use the idealised layout.
+- With the template, the p150a ran only the fresh check of version 0.2.0, on windows that had all been seen before. The scripts default to the template; `reproduce.sh` uses the idealised layout of the v0.1.0 record.
 - One input shape ran on the p150a: 64 channels x 5 s (2560 tokens). Batch 1, one chip, one profile.
 - The scripts read the fixed EEGMMIDB windows of this port. There is no command for your own recording, and the output stays in the model's normalised units, not microvolts.
 - Slower than real time: the 50-step sampler alone took 6.96 s for 5 s of EEG (on the shared, loaded PC).

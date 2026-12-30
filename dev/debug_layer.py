@@ -15,7 +15,7 @@ s, t, li = int(sys.argv[1]), float(sys.argv[2]), int(sys.argv[3])
 assert s in samples.DEV_SUBJECTS
 W = os.path.expanduser("~/data/zuna-p150/raw/zuna11/")
 model = load(W + "model-00001-of-00001.safetensors", W + "config.json")
-w = samples.window(s)
+w = samples.window(s, layout="idealised")
 lat = torch.load(f"eval/cache/dev/{w.key}.fp32.pt")["latent"]
 z = 0.5 * w.tokens + 0.5 * w.noise if t == 0.5 else w.noise
 d = model.decoder

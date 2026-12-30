@@ -10,7 +10,7 @@ from tt_zuna.reference import apply_rotary_emb, freqs_4d, load
 
 W = os.path.expanduser("~/data/zuna-p150/raw/zuna11/")
 model = load(W + "model-00001-of-00001.safetensors", W + "config.json")
-w = samples.window(1)
+w = samples.window(1, layout="idealised")
 d = model.decoder
 L0 = d.layers[0]
 ref = {}

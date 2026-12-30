@@ -23,6 +23,8 @@ usage: ./reproduce.sh --weights DIR --eegmmidb DIR [--out DIR] [--steps LIST] [-
 Environment: PYTHON (default: python), TT_METAL_HOME (device step), TT_DISPATCH_CORE_TYPE (default: worker).
 Exit: 0 done (or a clean dry run), 1 a check or step failed (a refused --out included), 2 usage, 4 the gate
 verdict differs from the record.
+
+The script reproduces the v0.1.0 record, so every step runs the idealised electrode layout, which needs no other file.
 EOF
 }
 
@@ -86,15 +88,15 @@ cmd() {
   case $1 in
     inputs) echo "$PY -m tt_zuna.repro inputs --weights $WEIGHTS --eegmmidb $EEG --subjects $subjects";;
     m1) echo "env $PLAIN OMP_NUM_THREADS=8 ZUNA_EEGMMIDB=$EEG $PY code/scripts/m1_reference.py --weights $MODEL" \
-             "--config $CONFIG --cache $OUT/dev --out $OUT/m1_reference.json";;
+             "--config $CONFIG --layout idealised --cache $OUT/dev --out $OUT/m1_reference.json";;
     refs) echo "env $CANONICAL ZUNA_EEGMMIDB=$EEG $PY code/scripts/m3_refs.py --weights $MODEL --config $CONFIG" \
-               "--root $CACHE";;
+               "--root $CACHE --layout idealised";;
     device) echo "env $PLAIN OMP_NUM_THREADS=4 TT_DISPATCH_CORE_TYPE=${TT_DISPATCH_CORE_TYPE:-worker}" \
                  "TT_LOGGER_LEVEL=${TT_LOGGER_LEVEL:-error} LOGURU_LEVEL=${LOGURU_LEVEL:-WARNING} ZUNA_EEGMMIDB=$EEG" \
                  "$PY code/scripts/m3_device.py --weights $MODEL --config $CONFIG --root $CACHE" \
-                 "--trace-region 1500000000 --out $OUT/m3_device.json";;
+                 "--layout idealised --trace-region 1500000000 --out $OUT/m3_device.json";;
     gate) echo "env $PLAIN OMP_NUM_THREADS=4 ZUNA_EEGMMIDB=$EEG $PY code/scripts/m3_gate.py --root $CACHE" \
-               "--out $OUT/m3_gate.json";;
+               "--layout idealised --out $OUT/m3_gate.json";;
     compare) echo "$PY -m tt_zuna.repro compare --out $OUT";;
   esac
 }

@@ -1,7 +1,8 @@
 # Reproduce the accuracy check
 
 `reproduce.sh` re-runs the chain behind the published accuracy check (the M3 gate, [GATES.md](GATES.md),
-[M3.md](M3.md)) from a git clone of this repository, with one command. It downloads nothing: the two downloads below
+[M3.md](M3.md)) from a git clone of this repository, with one command. It reproduces the v0.1.0 record, so every step runs
+the idealised electrode layout (`--layout idealised`); since 0.2.0 the scripts otherwise default to MNE's template. It downloads nothing: the two downloads below
 are yours to run, and when the `inputs` step is selected, as it is by default, the script first checks the input files of the selected steps against pinned sizes and sha256 values. Include `inputs` again if files may have changed between two runs.
 
 | step | what runs | where |
